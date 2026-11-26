@@ -6,13 +6,49 @@
 const fs = require("fs"), path = require("path");
 const R = path.join(__dirname, "..");
 const SITE = "https://freyage.fr/";
-const DATE = "2026-11-19", DATE_FR = "19 novembre 2026";
+const DATE = "2026-11-19";
+const dateFr = d => new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const texte = html => html.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
 const ul = items => "<ul>\n" + items.map(i => "          <li>" + i + "</li>").join("\n") + "\n        </ul>";
 
 const ARTICLES = [
+  {
+    slug: "conseils-maquillage-peau-mate",
+    date: "2026-11-26",
+    titre: "Peau mate : quel fond de teint et quelles couleurs de maquillage ?",
+    title: "Peau mate : fond de teint, sous-ton et couleurs de maquillage | FreyAge",
+    description: "Peau mate, teint mat ou fini mat ? Sous-ton doré ou olive, fond de teint, correcteur, blush, fards et rouges à lèvres : mes conseils pour sublimer une peau mate, femme ou homme.",
+    resume: "Sous-ton doré ou olive, fond de teint, correcteur et couleurs : tout pour sublimer une peau mate.",
+    intro: "Une peau mate est une carnation intermédiaire, ni très claire ni foncée, qui bronze facilement et rougit peu. Elle a souvent un joli reflet doré ou olive… à condition de ne pas l'éteindre avec un fond de teint trop rose ou des couleurs trop pâles.",
+    sections: [
+      ["Peau mate, teint mat, fini mat : de quoi parle-t-on ?", `<p>On confond souvent les trois. La <strong>peau mate</strong>, c'est la couleur de la peau&nbsp;: une carnation dorée ou olive, entre claire et foncée. Le <strong>fini mat</strong>, lui, désigne un maquillage sans brillance, qui convient à toutes les carnations. On peut donc avoir la peau mate et préférer un fini lumineux.</p>`],
+      ["Doré ou olive : trouver son sous-ton", `<p>Les peaux mates ont le plus souvent l'un de ces deux sous-tons&nbsp;:</p>
+        ${ul([
+          "<strong>doré</strong>&nbsp;: un reflet chaud, jaune ou pêche, qui s'illumine avec l'or&nbsp;;",
+          "<strong>olive</strong>&nbsp;: un reflet légèrement vert ou gris, très fréquent sur les peaux mates. Sur ces peaux, un fond de teint rosé paraît orange ou gris."
+        ])}
+        <p>Pour vous repérer, approchez de votre visage un tissu blanc pur puis un tissu crème, à la lumière du jour&nbsp;: si le crème vous flatte davantage, votre sous-ton est plutôt chaud ou olive.</p>`],
+      ["Choisir son fond de teint", ul([
+        "Cherchez les teintes présentées comme «&nbsp;olive&nbsp;», «&nbsp;golden&nbsp;» ou «&nbsp;warm&nbsp;», et évitez les teintes rosées.",
+        "Testez sur la mâchoire, à la lumière du jour&nbsp;: la bonne teinte disparaît, sans démarcation avec le cou.",
+        "Une peau mate bronze vite&nbsp;: gardez une teinte pour l'hiver et une pour l'été, et mélangez-les entre les deux saisons.",
+        "Côté texture, un fluide léger ou une crème teintée suffit souvent pour unifier le teint."
+      ])],
+      ["Corriger sans griser", `<p>Les cernes des peaux mates sont souvent bruns ou légèrement violacés. Un correcteur pêche ou abricot les neutralise mieux qu'un correcteur très clair, qui laisse un halo gris. Posez-le en petite quantité, tapotez, puis passez le fond de teint par-dessus.</p>`],
+      ["Les couleurs qui subliment une peau mate", ul([
+        "<strong>Le blush</strong>&nbsp;: abricot, pêche, terracotta ou rose chaud.",
+        "<strong>Le bronzer et l'enlumineur</strong>&nbsp;: un bronzer doré, sans reflet gris, et un enlumineur or ou champagne plutôt qu'argenté.",
+        "<strong>Les yeux</strong>&nbsp;: bronze, cuivre, or, kaki, prune ou brun chocolat. Un trait d'eye-liner brun ou noir intensifie le regard.",
+        "<strong>Les lèvres</strong>&nbsp;: nude caramel, terracotta, rouge brique, framboise ou bordeaux.",
+        "<strong>À éviter</strong>&nbsp;: les nudes trop beiges ou trop pâles, qui éteignent le teint, et les poudres blanches."
+      ])],
+      ["Et pour les hommes à la peau mate ?", `<p>Pour un teint unifié et naturel, une crème teintée ou un correcteur léger au sous-ton doré, posé seulement sur les cernes ou les rougeurs, suffit. Une poudre transparente sur la zone T retire les brillances sans effet maquillé. Le jour d'un mariage, c'est ce que propose l'option <a href="mariage.html">Correctif époux</a>.</p>`]
+    ],
+    cta: ["Un maquillage pensé pour votre carnation", "Pendant un rendez-vous, je choisis avec vous la teinte, le sous-ton et les couleurs qui illuminent votre peau mate. Et pour apprendre à le faire seule, le cours d'auto-maquillage reprend tout avec vos produits.",
+      [["index.html#rdv", "Prendre rendez-vous"], ["maquillage-toutes-carnations.html", "Le maquillage pour toutes les carnations"], ["conseils-fond-de-teint-peau-noire-metisse.html", "Le fond de teint pour peau noire ou métissée"]]]
+  },
   {
     slug: "conseils-maquillage-peau-mature",
     titre: "Maquillage peau mature : textures, techniques et couleurs à privilégier",
@@ -57,16 +93,17 @@ const ARTICLES = [
   },
   {
     slug: "conseils-fond-de-teint-peau-noire-metisse",
-    titre: "Peau noire, métisse ou mate : bien choisir son fond de teint",
-    title: "Fond de teint peau noire, métisse ou mate : bien le choisir | FreyAge",
-    description: "Sous-ton, test sur la mâchoire, effet gris, taches, poudre et flash : mes conseils de maquilleuse pour choisir un fond de teint sur peau noire, métisse ou mate.",
+    titre: "Peau noire ou métissée : bien choisir son fond de teint",
+    modifie: "2026-11-26",
+    title: "Fond de teint peau noire, métissée ou foncée : bien le choisir | FreyAge",
+    description: "Sous-ton, test sur la mâchoire, effet gris, taches, poudre et flash : mes conseils de maquilleuse pour choisir un fond de teint sur peau noire, foncée ou métissée.",
     resume: "Sous-ton, test sur la mâchoire, effet gris, taches et flash : les repères pour trouver la bonne teinte.",
-    intro: "Un fond de teint trop clair, trop rosé ou qui grise le visage : c'est la remarque que j'entends le plus souvent chez les clientes à la peau noire, métisse ou mate. Bonne nouvelle, quelques repères suffisent pour trouver la bonne teinte.",
+    intro: "Un fond de teint trop clair, trop rosé ou qui grise le visage : c'est la remarque que j'entends le plus souvent chez les clientes à la peau noire ou métissée. Bonne nouvelle, quelques repères suffisent pour trouver la bonne teinte.",
     sections: [
-      ["1. Trouver votre sous-ton", `<p>La teinte, c'est la profondeur de votre peau&nbsp;: claire, moyenne ou foncée. Le sous-ton, c'est la couleur qui se trouve en dessous, et c'est lui qui fait la différence. Sur les peaux noires, métisses et mates, on rencontre souvent&nbsp;:</p>
+      ["1. Trouver votre sous-ton", `<p>La teinte, c'est la profondeur de votre peau&nbsp;: claire, moyenne ou foncée. Le sous-ton, c'est la couleur qui se trouve en dessous, et c'est lui qui fait la différence. Sur les peaux noires et métissées, on rencontre souvent&nbsp;:</p>
         ${ul([
           "<strong>un sous-ton doré ou jaune</strong>&nbsp;: la peau s'illumine avec l'or&nbsp;;",
-          "<strong>un sous-ton olive</strong>&nbsp;: un fond légèrement vert ou gris, fréquent sur les peaux mates&nbsp;;",
+          "<strong>un sous-ton olive</strong>&nbsp;: un fond légèrement vert ou gris&nbsp;;",
           "<strong>un sous-ton rouge ou cuivré</strong>&nbsp;: une chaleur rosée ou acajou, surtout sur les peaux foncées&nbsp;;",
           "<strong>un sous-ton neutre</strong>&nbsp;: un équilibre entre les deux."
         ])}
@@ -76,7 +113,17 @@ const ARTICLES = [
       ["3. Éviter l'effet gris", `<p>L'effet gris, ou «&nbsp;cendré&nbsp;», vient presque toujours d'une teinte trop claire, d'un sous-ton trop rosé ou d'une poudre blanche. Si votre fond de teint ternit votre visage une fois posé, ne cherchez pas à le rattraper avec plus de produit&nbsp;: changez de teinte ou de sous-ton.</p>`],
       ["4. Corriger les taches avant le fond de teint", `<p>Les taches pigmentaires et les cernes bruns ou violacés sont fréquents sur les peaux foncées. Un correcteur pêche ou orangé, posé en petite quantité uniquement sur la zone à corriger, neutralise le brun ou le violet. Le fond de teint vient ensuite, plus léger&nbsp;: il n'a plus besoin de tout couvrir.</p>`],
       ["5. Poudre et photos : attention au flash", `<p>Certaines poudres libres très blanches, dites «&nbsp;HD&nbsp;», renvoient la lumière du flash et laissent des traces claires sur les photos. Pour un mariage ou une soirée photographiée, préférez une poudre teintée, proche de votre carnation, posée seulement là où la peau brille.</p>`],
-      ["6. Blush, bronzer et lèvres", `<p>Sur les peaux noires, métisses et mates, les couleurs riches ressortent magnifiquement&nbsp;: terracotta, prune, framboise, bronze, cuivre. Les blushs très pâles et les enlumineurs argentés ont tendance à blanchir le teint&nbsp;: préférez des reflets dorés ou cuivrés.</p>`]
+      ["6. Blush, bronzer et lèvres", `<p>Sur les peaux noires et métissées, les couleurs riches ressortent magnifiquement&nbsp;: terracotta, prune, framboise, bronze, cuivre. Les blushs très pâles et les enlumineurs argentés ont tendance à blanchir le teint&nbsp;: préférez des reflets dorés ou cuivrés.</p>`],
+      ["Vos questions", `<h3>Et si j'ai la peau mate&nbsp;?</h3>
+        <p>Les peaux mates ont leurs propres repères, avec un sous-ton souvent doré ou olive&nbsp;: je leur consacre un article entier, <a href="conseils-maquillage-peau-mate.html">Peau mate&nbsp;: quel fond de teint et quelles couleurs de maquillage&nbsp;?</a></p>
+        <h3>Comment trouver son sous-ton sur une peau noire&nbsp;?</h3>
+        <p>Regardez votre peau à la lumière du jour, sans maquillage. Un reflet rouge ou acajou indique un sous-ton rouge, un reflet jaune ou doré un sous-ton doré, et un léger reflet vert ou gris un sous-ton olive. Le test du bijou doré ou argenté aide aussi&nbsp;: celui qui vous illumine le plus vous oriente.</p>
+        <h3>Pourquoi mon fond de teint grise-t-il sur ma peau foncée&nbsp;?</h3>
+        <p>Le plus souvent, la teinte est trop claire ou trop rosée, ou la poudre est trop blanche. Choisissez une teinte qui disparaît sur la mâchoire, avec le bon sous-ton, et une poudre teintée.</p>
+        <h3>Fond de teint mat ou lumineux pour une peau noire&nbsp;?</h3>
+        <p>Les deux fonctionnent. Un fini mat convient aux peaux grasses et aux longues journées, un fini satiné ou lumineux aux peaux sèches. Sur une peau mixte, on peut matifier seulement la zone T.</p>
+        <h3>Un fond de teint waterproof, c'est utile&nbsp;?</h3>
+        <p>Pour un mariage, une soirée dansante ou l'été, un fond de teint longue tenue ou résistant à l'eau tient mieux à la chaleur et aux émotions. Au quotidien, ce n'est pas indispensable&nbsp;: une bonne base et une fixation légère suffisent.</p>`]
     ],
     cta: ["Envie d'être conseillée en direct&nbsp;?", "Pendant un rendez-vous maquillage, je choisis avec vous la teinte et le sous-ton qui vous vont. Et pour apprendre à le faire seule avec vos propres produits, le cours d'auto-maquillage est fait pour ça.",
       [["index.html#rdv", "Prendre rendez-vous"], ["maquillage-toutes-carnations.html", "Le maquillage pour toutes les carnations"], ["index.html#cours", "Les cours d'auto-maquillage"]]]
@@ -278,7 +325,7 @@ for (const a of ARTICLES) {
       <header class="section-head">
         <p class="eyebrow"><svg class="rune-icon"><use href="#rune"/></svg><a href="conseils.html">Conseils</a></p>
         <h1 class="page-title">${a.titre.replace(" :", "&nbsp;:")}</h1>
-        <p class="article-meta"><time datetime="${DATE}">${DATE_FR}</time> · ${minutes}&nbsp;min de lecture</p>
+        <p class="article-meta"><time datetime="${a.date || DATE}">${dateFr(a.date || DATE)}</time>${a.modifie ? ` · mis à jour le <time datetime="${a.modifie}">${dateFr(a.modifie)}</time>` : ""} · ${minutes}&nbsp;min de lecture</p>
         <p class="section-note">${a.intro}</p>
       </header>
 
@@ -297,7 +344,7 @@ ${autres.map(x => `          <li><a href="${x.slug}.html">${x.titre}</a></li>`).
         </ul>
       </nav>
     </article>`;
-  const jsonld = { "@context": "https://schema.org", "@type": "BlogPosting", headline: a.titre, description: a.description, datePublished: DATE, dateModified: DATE, inLanguage: "fr-FR", mainEntityOfPage: SITE + fichier, url: SITE + fichier, image: SITE + "assets/logo.png", author: ORGA, publisher: ORGA };
+  const jsonld = { "@context": "https://schema.org", "@type": "BlogPosting", headline: a.titre, description: a.description, datePublished: a.date || DATE, dateModified: a.modifie || a.date || DATE, inLanguage: "fr-FR", mainEntityOfPage: SITE + fichier, url: SITE + fichier, image: SITE + "assets/logo.png", author: ORGA, publisher: ORGA };
   fs.writeFileSync(path.join(R, fichier), page({ fichier, title: a.title, description: a.description, ogType: "article", jsonld, courant: null, main }));
   console.log(fichier, "·", mots, "mots ·", minutes, "min");
 }
@@ -322,7 +369,7 @@ ${ARTICLES.map(a => `        <li class="article-carte">
         </li>`).join("\n")}
       </ul>
     </div>`;
-  const jsonld = { "@context": "https://schema.org", "@type": "Blog", name: "Conseils FreyAge", url: SITE + fichier, inLanguage: "fr-FR", publisher: ORGA, blogPost: ARTICLES.map(a => ({ "@type": "BlogPosting", headline: a.titre, url: SITE + a.slug + ".html", datePublished: DATE })) };
+  const jsonld = { "@context": "https://schema.org", "@type": "Blog", name: "Conseils FreyAge", url: SITE + fichier, inLanguage: "fr-FR", publisher: ORGA, blogPost: ARTICLES.map(a => ({ "@type": "BlogPosting", headline: a.titre, url: SITE + a.slug + ".html", datePublished: a.date || DATE })) };
   fs.writeFileSync(path.join(R, fichier), page({ fichier, title, description, ogType: "website", jsonld, courant: "conseils.html", main }));
   console.log(fichier);
 }

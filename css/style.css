@@ -556,6 +556,7 @@ html[data-theme="fete-des-meres"] .deco-saison.chute svg:nth-child(3n) { fill: v
 .article > p, .article > ul { max-width: 42em; }
 .article > ul { padding-left: 1.2em; }
 .article > ul li + li { margin-top: 6px; }
+.article > h3 { font-size: 1.15rem; margin: 24px 0 6px; }
 .article-cta { margin-top: clamp(40px, 6vw, 56px); padding: 24px; background: var(--sand); border: 1px solid var(--line); }
 .article-cta h2 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin-bottom: 8px; }
 .article-suite { margin-top: 40px; }
