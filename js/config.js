@@ -121,6 +121,7 @@ window.FREYAGE = {
    * lien : la prestation n'est pas réservable en ligne et renvoie vers cette section.
    * note : texte affiché à la place de la liste quand une catégorie n'a pas encore de prestations.
    * noteLien : lien facultatif affiché après cette note, { texte, href }.
+   * noteAvant : true met la note en avant (encadré doré, lien en bouton).
    * lieu : adresse de la catégorie, voir « lieux » plus haut.
    * id : ancre de la catégorie sur la page Prestations. mention : précision affichée sous sa description.
    */
@@ -232,6 +233,7 @@ window.FREYAGE = {
       note: "Bientôt disponible. En attendant, je cherche des modèles pour m'entraîner : vernis semi-permanent à 10 €, mains ou pieds.",
       // Modèles à 10 € : à retirer à l'ouverture des ongles (supprimer noteLien et remettre la note d'origine).
       noteLien: { texte: "Devenir modèle", href: "contact.html?objet=modele" },
+      noteAvant: true,
       mention: "L'adresse vous est indiquée à la confirmation du rendez-vous.",
       items: [
         { nom: "Mains : manucure + vernis classique", duree: 40, prix: "35 €" },
