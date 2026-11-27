@@ -50,7 +50,7 @@ window.FREYAGE = {
     titre: "Offres de Noël",
     affichage: { debut: "2026-12-01", fin: "2026-12-31" },
     liste: [
-      { nom: "Soin de fin d'année", remise: 15, prestations: ["Soin du visage personnalisé", "Rituel repulpant"], rdv: { debut: "2026-12-01", fin: "2026-12-31" } },
+      { nom: "Soin de fin d'année", remise: 15, prestations: ["Soin du visage personnalisé", "Rituel repulpant", "Rituel revitalisant"], rdv: { debut: "2026-12-01", fin: "2026-12-31" } },
       { nom: "Maquillage de fêtes", remise: 15, prestations: ["Maquillage soir", "Maquillage sophistiqué"], rdv: { debut: "2026-12-15", fin: "2026-12-31" } },
       { nom: "Calendrier de l'Avent", semaine: 1, quoi: "Cours d'auto-maquillage", remise: 15, categories: ["cours-ateliers"], demande: { debut: "2026-12-01", fin: "2026-12-07" }, rdvFin: "2027-01-31" },
       { nom: "Calendrier de l'Avent", semaine: 2, quoi: "Plasma froid, toutes les zones", remise: 15, categories: ["plasma-froid"], demande: { debut: "2026-12-08", fin: "2026-12-14" }, rdvFin: "2027-01-31" },
@@ -171,8 +171,12 @@ window.FREYAGE = {
           description: "Un soin entièrement adapté aux besoins de votre peau. Après un temps d'échange et d'observation, le protocole est personnalisé pour vous offrir un moment de soin et de détente."
         },
         {
-          nom: "Rituel repulpant", duree: 90, prix: "90 €",
+          nom: "Rituel repulpant", duree: 75, prix: "80 €",
           description: "Un rituel visage complet pensé pour prendre soin de la peau et lui apporter confort et éclat. Une prestation plus longue qui associe différentes étapes de soin à un véritable moment de détente."
+        },
+        {
+          nom: "Rituel revitalisant", duree: 90, prix: "90 €",
+          description: "Un rituel en trois temps : un nettoyage de peau en profondeur, une séance de madérothérapie du visage, un massage aux outils en bois qui détend les traits, puis une séance de luminothérapie. Pour une peau nette, un teint lumineux et un vrai moment de détente. Contre-indications à la luminothérapie : grossesse, épilepsie, traitement photosensibilisant (certains antibiotiques, isotrétinoïne…), cancer en cours et maladies de peau sensibles à la lumière."
         }
       ]
     },
