@@ -569,3 +569,23 @@ html[data-theme="fete-des-meres"] .deco-saison.chute svg:nth-child(3n) { fill: v
 .article-suite { margin-top: 40px; }
 .article-suite h2 { font-size: 1.3rem; margin-bottom: 8px; }
 .article-suite ul { margin: 0; padding-left: 1.2em; }
+
+/* Page de maintenance (maintenance.html), allumée dans js/config.js */
+.page-maintenance { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 32px 16px; background: var(--forest); color: var(--ivory); }
+.maintenance { width: 100%; max-width: 640px; }
+.maintenance-cadre { padding: clamp(36px, 7vw, 56px) clamp(20px, 6vw, 56px); border: 1px solid var(--gold); outline: 1px solid rgba(218, 176, 106, .45); outline-offset: 7px; text-align: center; }
+.maintenance-logo { width: 72px; margin: 0 auto 4px; }
+.maintenance-marque { margin: 0 0 18px; font: 400 1.35rem var(--serif); color: var(--gold); }
+.maintenance-etoiles { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 26px; }
+.maintenance-etoiles svg { width: 10px; height: 10px; fill: var(--gold); }
+.maintenance-etoiles svg:nth-child(2) { width: 16px; height: 16px; }
+.maintenance .eyebrow { justify-content: center; }
+.maintenance h1 { margin-bottom: 20px; font-size: clamp(1.7rem, 5vw, 2.4rem); }
+.maintenance-cadre > p { margin: 0 0 12px; }
+.maintenance-retour { font-weight: 500; color: #f0d6a6; }
+.maintenance-contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin: 28px 0 0; padding: 26px 0 0; border-top: 1px solid rgba(218, 176, 106, .4); list-style: none; }
+.maintenance-contact span { display: block; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.maintenance-contact a { font-weight: 500; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.maintenance-contact a:hover { color: var(--gold); }
+.maintenance-pied { margin: 28px 0 0; font-size: .85rem; text-align: center; color: rgba(251, 248, 241, .75); }
+.maintenance-pied a { text-underline-offset: 3px; }

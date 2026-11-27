@@ -6,6 +6,12 @@
 window.FREYAGE = {
   demo: false,
 
+  // Maintenance : actif: true envoie les visiteurs sur maintenance.html (les mentions légales et les CGV restent accessibles).
+  // retour : texte facultatif, ex. "ce soir vers 20 h" affiche « Retour prévu : ce soir vers 20 h. »
+  // Pendant la maintenance, ajouter ?apercu=site à l'adresse pour voir le site (valable pendant la visite).
+  // Pour voir la page sans l'allumer : maintenance.html?apercu=maintenance
+  maintenance: { actif: false, retour: "" },
+
   contact: {
     telephone: "06 99 11 78 38",
     email: "contact@freyage.fr",
@@ -312,3 +318,24 @@ window.FREYAGE = {
     cat.items = []; cat.supplements = []; cat.mention = "";
   });
 })(window.FREYAGE);
+
+// Maintenance (réglage en haut du fichier) : envoie les visiteurs sur maintenance.html,
+// et ramène sur l'accueil celles et ceux qui y restent une fois la maintenance finie.
+(function (M) {
+  if (!M || typeof location === "undefined") return;
+  var page = location.pathname.split("/").pop();
+  var apercu = (/[?&]apercu=([\w-]+)/.exec(location.search) || [])[1];
+  var passe = apercu === "site";
+  try {
+    if (passe) sessionStorage.setItem("freyage-maintenance", "passe");
+    else passe = sessionStorage.getItem("freyage-maintenance") === "passe";
+  } catch (e) { /* stockage indisponible : l'aperçu vaut pour cette page seulement */ }
+  if (/^maintenance(\.html)?$/.test(page)) {
+    if (!M.actif && apercu !== "maintenance") { location.replace("./"); return; }
+    var el = document.getElementById("maintenance-retour");
+    if (el && M.retour) { el.textContent = "Retour prévu : " + M.retour.replace(/\.$/, "") + "."; el.hidden = false; }
+  } else if (M.actif && !passe && !/^(mentions-legales|cgv)(\.html)?$/.test(page)) {
+    document.documentElement.style.visibility = "hidden";
+    location.replace("maintenance.html");
+  }
+})(window.FREYAGE.maintenance);
