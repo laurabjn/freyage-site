@@ -229,7 +229,9 @@ window.FREYAGE = {
       // ouvert: false garde « Bientôt disponible » ; la carte ci-dessous est prête, visible en aperçu avec ?apercu=ongles.
       // Pour ouvrir : supprimez la ligne « ouvert: false », puis lancez node _outils/generer-html.js.
       ouvert: false,
-      note: "Bientôt disponible. L'adresse sera indiquée à la réservation.",
+      note: "Bientôt disponible. En attendant, je cherche des modèles pour m'entraîner : vernis semi-permanent à 10 €, mains ou pieds.",
+      // Modèles à 10 € : à retirer à l'ouverture des ongles (supprimer noteLien et remettre la note d'origine).
+      noteLien: { texte: "Devenir modèle", href: "contact.html?objet=modele" },
       mention: "L'adresse vous est indiquée à la confirmation du rendez-vous.",
       items: [
         { nom: "Mains : manucure + vernis classique", duree: 40, prix: "35 €" },
