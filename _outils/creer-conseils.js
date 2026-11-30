@@ -89,7 +89,7 @@ const ARTICLES = [
       ["Fixer sans dessécher", `<p>Plutôt qu'une couche de poudre, terminez par une brume fixante ou hydratante&nbsp;: le maquillage tient et la peau garde son éclat. Dans la journée, un papier matifiant suffit pour les retouches.</p>`]
     ],
     cta: ["Un maquillage adapté à votre peau", "Pour une occasion, je vous maquille avec des textures choisies pour votre peau. Pour apprendre les bons gestes au quotidien, le cours d'auto-maquillage reprend tout cela avec vos propres produits. Et pour préparer la peau, le soin du visage ou le rituel repulpant lui redonnent confort et éclat.",
-      [["index.html#rdv", "Prendre rendez-vous"], ["index.html#cours", "Les cours d'auto-maquillage"], ["soins-visage-bruges.html", "Les soins du visage"]]]
+      [["index.html#rdv", "Prendre rendez-vous"], ["cours-maquillage-merignac.html", "Les cours d'auto-maquillage"], ["soins-visage-bruges.html", "Les soins du visage"]]]
   },
   {
     slug: "conseils-fond-de-teint-peau-noire-metisse",
@@ -126,7 +126,7 @@ const ARTICLES = [
         <p>Pour un mariage, une soirée dansante ou l'été, un fond de teint longue tenue ou résistant à l'eau tient mieux à la chaleur et aux émotions. Au quotidien, ce n'est pas indispensable&nbsp;: une bonne base et une fixation légère suffisent.</p>`]
     ],
     cta: ["Envie d'être conseillée en direct&nbsp;?", "Pendant un rendez-vous maquillage, je choisis avec vous la teinte et le sous-ton qui vous vont. Et pour apprendre à le faire seule avec vos propres produits, le cours d'auto-maquillage est fait pour ça.",
-      [["index.html#rdv", "Prendre rendez-vous"], ["maquillage-toutes-carnations.html", "Le maquillage pour toutes les carnations"], ["index.html#cours", "Les cours d'auto-maquillage"]]]
+      [["index.html#rdv", "Prendre rendez-vous"], ["maquillage-toutes-carnations.html", "Le maquillage pour toutes les carnations"], ["cours-maquillage-merignac.html", "Les cours d'auto-maquillage"]]]
   },
   {
     slug: "conseils-maquillage-mariee-orientale",
@@ -231,7 +231,7 @@ const ARTICLES = [
       ["Les cils, vos meilleurs alliés", `<p>Recourbez les cils avant le mascara&nbsp;: ils dégagent la paupière et ouvrent l'œil. Un mascara waterproof garde mieux la courbe, surtout sur des cils droits. Pour une occasion, des faux-cils fins, plus longs vers l'extérieur ou posés en petites touffes, agrandissent le regard sans l'alourdir.</p>`]
     ],
     cta: ["Apprendre les gestes sur vos propres yeux", "Pendant un cours d'auto-maquillage, je vous montre les gestes adaptés à la forme de vos yeux, avec vos produits, pour les refaire facilement seule.",
-      [["index.html#cours", "Voir les cours d'auto-maquillage"], ["index.html#rdv", "Prendre rendez-vous"]]]
+      [["cours-maquillage-merignac.html", "Voir les cours d'auto-maquillage"], ["index.html#rdv", "Prendre rendez-vous"]]]
   }
 ];
 

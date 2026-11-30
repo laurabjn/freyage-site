@@ -148,6 +148,7 @@ window.FREYAGE = {
     },
     {
       id: "cours-ateliers",
+      page: "cours-maquillage-merignac.html",
       categorie: "Cours & ateliers",
       lieu: "merignac",
       description: "Apprenez à révéler votre beauté, simplement.",
@@ -161,7 +162,7 @@ window.FREYAGE = {
           description: "Une formule plus complète pour approfondir votre routine, découvrir de nouvelles techniques et pratiquer à votre rythme."
         },
         {
-          nom: "Atelier maquillage EVJF", duree: 120, prix: "45 € par personne", lien: "contact.html?objet=evjf",
+          nom: "Atelier maquillage EVJF", duree: 120, prix: "45 € par personne", lien: "atelier-maquillage-evjf-bordeaux.html",
           description: "Pour un enterrement de vie de jeune fille, chez vous ou dans votre location autour de Bordeaux : de 4 à 8 participantes, la future mariée offerte dès 6. Chacune apprend à se maquiller et repart prête pour la soirée."
         }
       ]
