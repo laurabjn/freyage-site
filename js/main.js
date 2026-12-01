@@ -48,9 +48,16 @@
 
   // Pendant une période : bandeau affiché et section Carte cadeau remontée après les prestations.
   var periode = periodeCadeau();
+  var semaineAvent = window.FreyOffres && FreyOffres.semaineAvent ? FreyOffres.semaineAvent() : null;
+  if (semaineAvent) {
+    $("#bandeau-cadeau").hidden = false;
+    $("#bandeau-cadeau a").href = "calendrier-avent.html";
+    $("#bandeau-cadeau a").textContent = "Calendrier de l'Avent, semaine " + semaineAvent.semaine + " : " +
+      semaineAvent.quoi.charAt(0).toLowerCase() + semaineAvent.quoi.slice(1) + (semaineAvent.carteCadeau ? "" : " à −" + semaineAvent.remise + " %");
+  }
   if (periode) {
     $("#bandeau-cadeau").hidden = false;
-    $("#bandeau-cadeau a").textContent = periode.remise
+    if (!semaineAvent) $("#bandeau-cadeau a").textContent = periode.remise
       ? periode.nom + " : −" + periode.remise + " % sur les cartes cadeaux jusqu'au " + jourMois(periode.finNom)
       : periode.nom + " approche : offrez une carte cadeau FreyAge";
     if (periode.remise) {
@@ -63,62 +70,11 @@
     $("#mariee").parentNode.insertBefore(sectionCadeau, $("#mariee"));
   }
 
-  // Offres temporaires (config.js) : encadré sur l'accueil, avec le calendrier de l'Avent.
-  if (window.FreyOffres && C.offres) {
-    var jourOffres = FreyOffres.aujourdhui();
-    var actives = FreyOffres.actives(jourOffres);
-    var A = C.offres.affichage;
-    if (actives.length && A.debut <= jourOffres && jourOffres <= A.fin) {
-      var trouver = function (nom) {
-        var r = null;
-        C.prestations.forEach(function (cat) { cat.items.forEach(function (it) { if (it.nom === nom) r = it; }); });
-        return r;
-      };
-      var lignesPrix = function (o) {
-        // Prestations nommées, ou celles des catégories visées (au-delà de 4, la description suffit).
-        var noms = o.prestations || [];
-        if (!noms.length && o.categories) C.prestations.forEach(function (cat) {
-          if (o.categories.indexOf(cat.id) !== -1) cat.items.forEach(function (it) { if (!it.lien) noms.push(it.nom); });
-        });
-        if (noms.length > 4) return "";
-        return noms.map(function (nom) {
-          var it = trouver(nom);
-          if (!it) return "";
-          var r = FreyOffres.prixReduit(it.prix, o.remise);
-          return "<li><span>" + esc(nom) + "</span><span><s>" + esc(it.prix) + "</s> " + (r !== null ? r + " €" : "−" + o.remise + " %") + "</span></li>";
-        }).join("");
-      };
-      var lien = function (o) {
-        if (o.carteCadeau) return '<a class="btn btn-small" href="carte-cadeau.html">Offrir une carte cadeau</a>';
-        var nom = (o.prestations || [])[0];
-        return '<a class="btn btn-small" href="' + (nom && o.prestations.length === 1 ? "?prestation=" + encodeURIComponent(nom) : "") + '#rdv">Demander un rendez-vous</a>';
-      };
-      var carte = function (o, classe, titre) {
-        return '<article class="offre ' + (classe || "") + '"><p class="offre-remise">' + (o.remise ? "−" + o.remise + " %" : "🎁") + "</p><h3>" + esc(titre || o.nom) + "</h3>" +
-          (o.quoi ? '<p class="offre-quoi">' + esc(o.quoi) + "</p>" : "") +
-          (lignesPrix(o) ? '<ul class="offre-prix">' + lignesPrix(o) + "</ul>" : "") +
-          '<p class="offre-condition">' + esc(o.carteCadeau ? "Jusqu'au " + FreyOffres.jourMois(o.demande.fin) + ", la carte garde toute sa valeur" : FreyOffres.condition(o).replace(/^./, function (c) { return c.toUpperCase(); })) + ".</p>" + lien(o) + "</article>";
-      };
-      // Calendrier de l'Avent : semaines passées, semaine en cours dévoilée, semaines à venir en surprise.
-      var semaines = C.offres.liste.filter(function (o) { return o.semaine; });
-      var enCours = semaines.filter(function (o) { return o.demande.debut <= jourOffres && jourOffres <= o.demande.fin; })[0];
-      $("#avent").innerHTML = semaines.length ? '<p class="avent-titre">Calendrier de l\'Avent : une offre différente chaque semaine</p><ol class="avent-cases">' + semaines.map(function (o) {
-        var etat = o === enCours ? "avent-ouverte" : o.demande.fin < jourOffres ? "avent-passee" : "avent-fermee";
-        var dates = FreyOffres.jourMois(o.demande.debut).replace(/ \S+$/, "") + "–" + FreyOffres.jourMois(o.demande.fin);
-        return '<li class="' + etat + '"><span class="avent-num">' + o.semaine + '</span><span class="avent-dates">' + esc(dates) + "</span><span class=\"avent-quoi\">" +
-          (etat === "avent-fermee" ? "Surprise 🎁" : esc(o.quoi)) + "</span></li>";
-      }).join("") + "</ol>" : "";
-      var cartes = [];
-      if (enCours) cartes.push(carte(enCours, "offre-semaine", "Offre de la semaine"));
-      actives.filter(function (o) { return !o.semaine; }).forEach(function (o) { cartes.push(carte(o)); });
-      if (periode && periode.remise && !(enCours && enCours.carteCadeau)) {
-        cartes.push('<article class="offre"><p class="offre-remise">−' + periode.remise + ' %</p><h3>Cartes cadeaux</h3><p class="offre-quoi">Vous payez 45 €, vous offrez 50 € de beauté</p><p class="offre-condition">Jusqu\'au ' + esc(jourMois(periode.finNom)) + '. La carte garde toute sa valeur.</p><a class="btn btn-small" href="carte-cadeau.html">Offrir une carte cadeau</a></article>');
-      }
-      $("#offres-grille").innerHTML = cartes.join("");
-      $("#offres-titre").textContent = C.offres.titre;
-      $("#offres-quand").textContent = "Jusqu'au " + FreyOffres.jourMois(A.fin);
-      $("#offres").hidden = false;
-    }
+  // Offres temporaires (config.js) : encadré sur l'accueil, avec le calendrier de l'Avent (js/offres-bloc.js).
+  if (window.FreyOffres && FreyOffres.bloc && FreyOffres.bloc({ avent: $("#avent"), grille: $("#offres-grille"), rdv: "#rdv", calendrier: "calendrier-avent.html" })) {
+    $("#offres-titre").textContent = C.offres.titre;
+    $("#offres-quand").textContent = "Jusqu'au " + FreyOffres.jourMois(C.offres.affichage.fin);
+    $("#offres").hidden = false;
   }
 
   // Sans lieu fixe (ongles), l'adresse est donnée à la confirmation.

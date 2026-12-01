@@ -495,6 +495,12 @@ legend { padding: 0; margin-bottom: 20px; font: 400 1.3rem var(--serif); }
 .avent-dates { color: var(--muted); font-size: .8rem; }
 .avent-ouverte { border-style: solid !important; background: var(--sand); }
 .avent-passee { opacity: .5; }
+.avent-lien { margin: 14px 0 0; font-weight: 500; }
+.avent-lien a { color: var(--gold-text); text-underline-offset: 4px; }
+.avent-page .avent-cases li { padding: 18px; font-size: 1rem; }
+.avent-page .avent-num { font-size: 2.2rem; }
+.avent-sous-titre { margin-top: 44px; }
+.conseil-avent { margin: 16px 0 0; font-weight: 500; color: var(--gold-text); }
 .offre-badge { font-family: var(--sans); display: inline-block; padding: 1px 7px; border-radius: 999px; background: var(--gold); color: var(--forest); font-size: .75rem; font-weight: 500; white-space: nowrap; }
 .carte-prix .offre-badge { display: block; width: fit-content; margin: 4px 0 0 auto; }
 .recap-offre { margin: 16px 0 0; padding: 10px 12px; background: rgba(218, 176, 106, .15); border-left: 3px solid var(--gold); font-size: .9rem; }
