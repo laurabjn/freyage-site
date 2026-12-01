@@ -34,7 +34,8 @@
   }
 
   // Remplit opt.avent (cases) et opt.grille (cartes). opt.rdv : lien du formulaire (« #rdv » sur l'accueil,
-  // « index.html#rdv » ailleurs) ; opt.calendrier : lien vers la page du calendrier (facultatif).
+  // « index.html#rdv » ailleurs) ; opt.calendrier : lien vers la page du calendrier (facultatif) ;
+  // opt.sansCarteCadeau : pas de carte « Cartes cadeaux » (l'accueil en parle déjà dans sa section Carte cadeau).
   // Renvoie true si des offres sont affichées aujourd'hui.
   function bloc(opt) {
     var jour = FreyOffres.aujourdhui();
@@ -86,7 +87,7 @@
     var cartes = [];
     if (enCours) cartes.push(carte(enCours, "offre-semaine", "Offre de la semaine"));
     actives.filter(function (o) { return !o.semaine; }).forEach(function (o) { cartes.push(carte(o)); });
-    if (periode && periode.remise && !(enCours && enCours.carteCadeau)) {
+    if (periode && periode.remise && !opt.sansCarteCadeau && !(enCours && enCours.carteCadeau)) {
       cartes.push('<article class="offre"><p class="offre-remise">−' + periode.remise + ' %</p><h3>Cartes cadeaux</h3><p class="offre-quoi">Vous payez 45 €, vous offrez 50 € de beauté</p><p class="offre-condition">Jusqu\'au ' + esc(jourMois(periode.finNom)) + '. La carte garde toute sa valeur.</p><a class="btn btn-small" href="carte-cadeau.html">Offrir une carte cadeau</a></article>');
     }
     if (opt.grille) opt.grille.innerHTML = cartes.join("");

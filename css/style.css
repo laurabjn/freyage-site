@@ -506,6 +506,22 @@ legend { padding: 0; margin-bottom: 20px; font: 400 1.3rem var(--serif); }
 .recap-offre { margin: 16px 0 0; padding: 10px 12px; background: rgba(218, 176, 106, .15); border-left: 3px solid var(--gold); font-size: .9rem; }
 .recap-offre-non { opacity: .75; border-left-color: #c9cfc3; }
 @media (max-width: 700px) { .avent-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Repère des longueurs (press-on.html) */
+.longueurs { list-style: none; margin: 20px 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.longueurs li { border: 1px solid var(--line); padding: 20px 16px; text-align: center; }
+.longueurs svg { display: block; width: 76px; height: auto; margin: 0 auto 12px; overflow: visible; }
+.longueurs strong { display: block; font: 400 1.15rem var(--serif); }
+.lg-mm { display: block; margin: 2px 0 6px; font-weight: 500; color: var(--gold-text); }
+.longueurs small { display: block; font-size: .95rem; line-height: 1.5; color: var(--muted); }
+.lg-doigt { fill: var(--sand); stroke: var(--muted); stroke-width: 1.5; }
+.lg-repere { stroke: var(--gold-text); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.lg-ongle { fill: var(--sage-deep); }
+.lg-cote { fill: none; stroke: var(--gold-text); stroke-width: 1.5; }
+@media (max-width: 640px) {
+  .longueurs { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .longueurs li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: center; text-align: left; padding: 14px 16px; }
+  .longueurs svg { width: 56px; margin: 0; }
+}
 
 /* Thèmes de saison (js/theme.js, dates dans config.js, aperçu : ?theme=noel) */
 html[data-theme="noel"] { --sage-deep: #1f4a33; --sage: #2c5e41; --forest: #173324; --gold-text: #9b2335; --accent: #a3202f; }

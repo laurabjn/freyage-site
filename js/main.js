@@ -71,7 +71,7 @@
   }
 
   // Offres temporaires (config.js) : encadré sur l'accueil, avec le calendrier de l'Avent (js/offres-bloc.js).
-  if (window.FreyOffres && FreyOffres.bloc && FreyOffres.bloc({ avent: $("#avent"), grille: $("#offres-grille"), rdv: "#rdv", calendrier: "calendrier-avent.html" })) {
+  if (window.FreyOffres && FreyOffres.bloc && FreyOffres.bloc({ avent: $("#avent"), grille: $("#offres-grille"), rdv: "#rdv", calendrier: "calendrier-avent.html", sansCarteCadeau: true })) {
     $("#offres-titre").textContent = C.offres.titre;
     $("#offres-quand").textContent = "Jusqu'au " + FreyOffres.jourMois(C.offres.affichage.fin);
     $("#offres").hidden = false;
