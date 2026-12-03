@@ -99,7 +99,7 @@ for (const [fichier, rendus] of Object.entries(pages)) {
       areaServed: [lieu.ville, "Bordeaux"],
       priceRange: Math.min(...tous) + " € – " + Math.max(...tous) + " €",
       description: DESCRIPTIONS[id] || lieu.prestations + " à " + lieu.ville + ".",
-      sameAs: C.contact.reseaux.map(r => r.url),
+      sameAs: C.contact.reseaux.map(r => r.url).concat(lieu.annuaires || []),
       hasOfferCatalog: { "@type": "OfferCatalog", name: "Prestations à " + lieu.ville, itemListElement: cats.map(c => catalogue(c.categorie, c.items)) }
     };
   }

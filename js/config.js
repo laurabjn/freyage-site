@@ -23,9 +23,11 @@ window.FREYAGE = {
   },
 
   // Adresses, rattachées aux catégories de prestations par leur clé (lieu: "merignac").
+  // annuaires : liens des fiches de l'établissement sur les annuaires (PagesJaunes, Mariages.net…),
+  // repris dans les données pour Google (sameAs). Après un ajout : node _outils/generer-html.js
   lieux: {
-    merignac: { ville: "Mérignac", adresse: "6 rue du Plantey, 33700 Mérignac", prestations: "Maquillage et cours" },
-    bruges: { ville: "Bruges", adresse: "39 rue du Réduit, 33520 Bruges", prestations: "Soins du visage et plasma froid" }
+    merignac: { ville: "Mérignac", adresse: "6 rue du Plantey, 33700 Mérignac", prestations: "Maquillage et cours", annuaires: [] },
+    bruges: { ville: "Bruges", adresse: "39 rue du Réduit, 33520 Bruges", prestations: "Soins du visage et plasma froid", annuaires: ["https://www.pagesjaunes.fr/pros/65621662"] }
   },
 
   // Carte cadeau : montant minimum, et date jusqu'à laquelle l'accueil la met en avant (bandeau et section remontée).
