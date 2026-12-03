@@ -26,7 +26,7 @@ window.FREYAGE = {
   // annuaires : liens des fiches de l'établissement sur les annuaires (PagesJaunes, Mariages.net…),
   // repris dans les données pour Google (sameAs). Après un ajout : node _outils/generer-html.js
   lieux: {
-    merignac: { ville: "Mérignac", adresse: "6 rue du Plantey, 33700 Mérignac", prestations: "Maquillage et cours", annuaires: [] },
+    merignac: { ville: "Mérignac", adresse: "6 rue du Plantey, 33700 Mérignac", prestations: "Maquillage et cours", annuaires: ["https://www.mariages.net/esthetique-coiffure-mariage/freyage--e443843"] },
     bruges: { ville: "Bruges", adresse: "39 rue du Réduit, 33520 Bruges", prestations: "Soins du visage et plasma froid", annuaires: ["https://www.pagesjaunes.fr/pros/65621662"] }
   },
 
