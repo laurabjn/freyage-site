@@ -289,6 +289,7 @@ window.FREYAGE = {
     { nom: "naturel-1", categorie: "Naturel", alt: "Maquillage cuivré aux lèvres terracotta, de trois quarts" },
     { nom: "avant-apres-1", categorie: "Avant / Après", largeur: 900, alt: "Avant et après : visage sans maquillage, puis maquillage de mariée doré sous plusieurs angles" },
     { nom: "artistique-1", categorie: "Cosplay", alt: "Cosplay de fée : maquillage rose et blanc, oreilles d'elfe et couronne de fleurs" },
+    { nom: "presson-noel-1", domaine: "Press-on", categorie: "Noël", alt: "Press-on bordeaux faits main sur leur carte, avec paillettes dorées, flocon blanc et sapins dorés, à côté de la carte FreyAge et de boules de Noël" },
     { nom: "soiree-4", categorie: "Soirée", alt: "Regard doré, trait d'eye-liner et teint sculpté, de profil" },
     { nom: "cosplay-3", categorie: "Cosplay", alt: "Cosplay de Violet Evergarden souriante, un chat noir dans les bras" },
     { nom: "mariee-3", categorie: "Mariée", alt: "Maquillage bohème aux tons cuivrés avec couronne de fleurs séchées" },
@@ -308,7 +309,8 @@ window.FREYAGE = {
     { nom: "mariee-4", categorie: "Mariée", alt: "Maquillage bohème aux tons cuivrés, couronne de fleurs et main près du visage" },
     { nom: "soiree-6", categorie: "Soirée", alt: "Eye-liner graphique et lèvres rouges, de trois quarts" },
     { nom: "cosplay-4", categorie: "Cosplay", alt: "Cosplay de Violet Evergarden assise dans l'herbe fleurie, à côté de sa machine à écrire" },
-    { nom: "naturel-4", categorie: "Naturel", alt: "Regard doré souligné de longs cils et lèvres nude, de face" }
+    { nom: "naturel-4", categorie: "Naturel", alt: "Regard doré souligné de longs cils et lèvres nude, de face" },
+    { nom: "presson-noel-2", domaine: "Press-on", categorie: "Noël", alt: "Gros plan sur des press-on bordeaux : dégradé de paillettes dorées, flocon blanc en relief et sapins dorés" }
   ]
 };
 

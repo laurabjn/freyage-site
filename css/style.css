@@ -131,6 +131,10 @@ legend:focus, h3:focus { outline: none; }
 .page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 24px 0 0; font-weight: 500; text-underline-offset: 4px; }
 .mini-galerie { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .mini-galerie img { width: 100%; }
+.presson-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 640px; margin: 0; }
+.presson-photos img { width: 100%; }
+.presson-photos figcaption { grid-column: 1 / -1; margin-top: 4px; color: var(--muted); font-size: .95rem; text-underline-offset: 3px; }
+.presson-photos figcaption a { white-space: nowrap; }
 .bloc { margin-top: clamp(40px, 6vw, 64px); }
 .bloc h2 { margin-bottom: 16px; }
 .bloc .acces-infos { margin-top: 18px; }

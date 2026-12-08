@@ -155,4 +155,11 @@
 
   afficherStyles();
   afficherPage(0);
+
+  // Lien direct vers un domaine, par exemple portfolio.html?domaine=Press-on.
+  var demande = /[?&]domaine=([^&#]+)/.exec(location.search);
+  if (demande && plusieurs) {
+    var cible = $$("[data-domaine]").filter(function (f) { return f.dataset.domaine === decodeURIComponent(demande[1]); })[0];
+    if (cible) cible.click();
+  }
 })();
