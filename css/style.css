@@ -131,7 +131,7 @@ legend:focus, h3:focus { outline: none; }
 .page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 24px 0 0; font-weight: 500; text-underline-offset: 4px; }
 .mini-galerie { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .mini-galerie img { width: 100%; }
-.presson-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 640px; margin: 0; }
+.presson-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; }
 .presson-photos img { width: 100%; }
 .presson-photos figcaption { grid-column: 1 / -1; margin-top: 4px; color: var(--muted); font-size: .95rem; text-underline-offset: 3px; }
 .presson-photos figcaption a { white-space: nowrap; }
@@ -425,7 +425,7 @@ legend { padding: 0; margin-bottom: 20px; font: 400 1.3rem var(--serif); }
   .brand img { width: 36px; }
   .btn-small { padding: 8px 12px; font-size: .9rem; }
   .fields, .formule-list { grid-template-columns: 1fr; }
-  .mini-galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mini-galerie, .presson-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pagination { gap: 6px; }
   .pagination .filtre { padding: 8px 10px; }
   .galerie { gap: 8px; }
