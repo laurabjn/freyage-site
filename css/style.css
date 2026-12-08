@@ -135,6 +135,8 @@ legend:focus, h3:focus { outline: none; }
 .presson-photos img { width: 100%; }
 .presson-photos figcaption { grid-column: 1 / -1; margin-top: 4px; color: var(--muted); font-size: .95rem; text-underline-offset: 3px; }
 .presson-photos figcaption a { white-space: nowrap; }
+.presson-video { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 20px 40px; align-items: center; }
+.presson-video video { display: block; width: 100%; height: auto; background: var(--sand); }
 .bloc { margin-top: clamp(40px, 6vw, 64px); }
 .bloc h2 { margin-bottom: 16px; }
 .bloc .acces-infos { margin-top: 18px; }
@@ -426,6 +428,8 @@ legend { padding: 0; margin-bottom: 20px; font: 400 1.3rem var(--serif); }
   .btn-small { padding: 8px 12px; font-size: .9rem; }
   .fields, .formule-list { grid-template-columns: 1fr; }
   .mini-galerie, .presson-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .presson-video { grid-template-columns: minmax(0, 1fr); }
+  .presson-video video { max-width: 300px; }
   .pagination { gap: 6px; }
   .pagination .filtre { padding: 8px 10px; }
   .galerie { gap: 8px; }

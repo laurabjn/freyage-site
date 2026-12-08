@@ -29,6 +29,14 @@
     });
   }
 
+  // Vidéos en lecture automatique : à l'arrêt si l'appareil demande moins d'animations.
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("video[autoplay]"), function (v) {
+      v.removeAttribute("autoplay");
+      v.pause();
+    });
+  }
+
   var bouton = document.createElement("button");
   bouton.type = "button";
   bouton.className = "haut-page";
