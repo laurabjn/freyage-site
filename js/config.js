@@ -298,6 +298,7 @@ window.FREYAGE = {
     { nom: "presson-or-1", domaine: "Press-on", categorie: "Fêtes", alt: "Press-on nude et or en amande faits main sur leur carte, avec french et ongles pailletés dorés, étoiles dorées et perle, à côté de la carte FreyAge et d'une boule de Noël bleu nuit" },
     { nom: "avant-apres-3", categorie: "Avant / Après", largeur: 1200, alt: "Avant et après : visage sans maquillage, puis maquillage cuivré aux lèvres terracotta" },
     { nom: "cosplay-1", categorie: "Cosplay", alt: "Cosplay de Violet Evergarden assise dans l'herbe, devant sa machine à écrire orange" },
+    { nom: "presson-cosy-1", domaine: "Press-on", categorie: "Fêtes", alt: "Press-on Noël cosy faits main sur leur carte, nude rosé et vert sapin, avec sapin doré, guirlande, tricot en relief et houx, à côté de la carte FreyAge" },
     { nom: "mariee-2", categorie: "Mariée", alt: "Maquillage de mariée au teint lumineux et lèvres nude, avec diadème" },
     { nom: "soiree-3", categorie: "Soirée", alt: "Paupières dorées et trait d'eye-liner, yeux fermés" },
     { nom: "naturel-5", categorie: "Naturel", alt: "Paupières dorées et vertes, longs cils et lèvres nude, yeux fermés" },
@@ -312,7 +313,8 @@ window.FREYAGE = {
     { nom: "cosplay-4", categorie: "Cosplay", alt: "Cosplay de Violet Evergarden assise dans l'herbe fleurie, à côté de sa machine à écrire" },
     { nom: "naturel-4", categorie: "Naturel", alt: "Regard doré souligné de longs cils et lèvres nude, de face" },
     { nom: "presson-noel-2", domaine: "Press-on", categorie: "Fêtes", alt: "Gros plan sur des press-on bordeaux : dégradé de paillettes dorées, flocon blanc en relief et sapins dorés" },
-    { nom: "presson-or-2", domaine: "Press-on", categorie: "Fêtes", alt: "Gros plan sur des press-on nude et or en amande : french pailletée dorée, étoile en métal doré, perle, étoiles et flocon dorés" }
+    { nom: "presson-or-2", domaine: "Press-on", categorie: "Fêtes", alt: "Gros plan sur des press-on nude et or en amande : french pailletée dorée, étoile en métal doré, perle, étoiles et flocon dorés" },
+    { nom: "presson-cosy-2", domaine: "Press-on", categorie: "Fêtes", alt: "Gros plan sur des press-on nude rosé et vert sapin : sapin doré, guirlande aux petites boules rouges, tricot en relief entre deux filets dorés et houx aux baies dorées" }
   ]
 };
 
