@@ -132,7 +132,7 @@ legend:focus, h3:focus { outline: none; }
 .mini-galerie { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .mini-galerie img { width: 100%; }
 /* Un set par colonne sur ordinateur (vue d'ensemble puis gros plan), un set par ligne sur mobile. */
-.presson-photos { display: grid; grid-auto-flow: column; grid-template: auto auto auto / repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.presson-photos { display: grid; grid-auto-flow: column; grid-template: auto auto auto / repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; }
 .presson-photos img { width: 100%; }
 .presson-photos figcaption { grid-column: 1 / -1; grid-row-end: -1; margin-top: 4px; color: var(--muted); font-size: .95rem; text-underline-offset: 3px; }
 .presson-photos figcaption a { white-space: nowrap; }

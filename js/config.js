@@ -303,6 +303,7 @@ window.FREYAGE = {
     { nom: "soiree-3", categorie: "Soirée", alt: "Paupières dorées et trait d'eye-liner, yeux fermés" },
     { nom: "naturel-5", categorie: "Naturel", alt: "Paupières dorées et vertes, longs cils et lèvres nude, yeux fermés" },
     { nom: "artistique-2", categorie: "Cosplay", alt: "Cosplay de fée : paupières roses et blanches irisées, yeux fermés" },
+    { nom: "presson-givre-hiver-1", domaine: "Press-on", categorie: "Fêtes", alt: "Press-on Forêt givrée en amande faits main sur leur carte, bleu nuit, argent et blanc laiteux, avec étoiles en strass, lune dorée, flocons et perles, à côté de la carte FreyAge et de cristaux bleus, décor de branches givrées" },
     { nom: "cosplay-5", categorie: "Cosplay", alt: "Cosplay de Violet Evergarden, main gantée dans les cheveux, sur un chemin en forêt" },
     { nom: "soiree-2", categorie: "Soirée", alt: "Smoky eyes intense et lèvres pêche, de trois quarts" },
     { nom: "avant-apres-2", categorie: "Avant / Après", largeur: 900, alt: "Avant et après : visage sans maquillage, puis maquillage doré aux lèvres nude" },
@@ -314,7 +315,8 @@ window.FREYAGE = {
     { nom: "naturel-4", categorie: "Naturel", alt: "Regard doré souligné de longs cils et lèvres nude, de face" },
     { nom: "presson-noel-fetes-2", domaine: "Press-on", categorie: "Fêtes", alt: "Gros plan sur des press-on bordeaux : dégradé de paillettes dorées, flocon blanc en relief et sapins dorés, décor de sapin" },
     { nom: "presson-or-fetes-2", domaine: "Press-on", categorie: "Fêtes", alt: "Gros plan sur des press-on nude et or en amande : french pailletée dorée, étoile en métal doré, perle, étoiles et flocon dorés, décor de sapin" },
-    { nom: "presson-cosy-fetes-2", domaine: "Press-on", categorie: "Fêtes", alt: "Gros plan sur des press-on nude rosé et vert sapin : sapin doré, guirlande aux petites boules rouges, tricot en relief entre deux filets dorés et houx aux baies dorées, décor de sapin" }
+    { nom: "presson-cosy-fetes-2", domaine: "Press-on", categorie: "Fêtes", alt: "Gros plan sur des press-on nude rosé et vert sapin : sapin doré, guirlande aux petites boules rouges, tricot en relief entre deux filets dorés et houx aux baies dorées, décor de sapin" },
+    { nom: "presson-givre-hiver-2", domaine: "Press-on", categorie: "Fêtes", alt: "Gros plan sur des press-on Forêt givrée : chrome argent à gouttes de gel, paysage de neige et flocons sur bleu nuit, lune et étoiles dorées, strass et perles, décor de branches givrées" }
   ]
 };
 
