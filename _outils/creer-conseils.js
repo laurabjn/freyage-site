@@ -13,7 +13,166 @@ const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replac
 const texte = html => html.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
 const ul = items => "<ul>\n" + items.map(i => "          <li>" + i + "</li>").join("\n") + "\n        </ul>";
 
+// Photo dans un article : dans une section, ou en tête avec « image » (elle sert aussi d'aperçu au partage).
+const fig = (i, premiere) => `<figure class="article-photo${i.portrait ? " portrait" : ""}"><img src="${i.src}" width="${i.w}" height="${i.h}" alt="${esc(i.alt)}"${premiere ? "" : ' loading="lazy"'}>${i.legende ? `<figcaption>${i.legende}</figcaption>` : ""}</figure>`;
+
 const ARTICLES = [
+  {
+    slug: "conseils-maquillage-cosplay-bordeaux",
+    date: "2026-12-11",
+    titre: "Maquillage cosplay : réussir son personnage, étape par étape",
+    title: "Maquillage cosplay à Bordeaux : conseils de maquilleuse | FreyAge",
+    description: "Images de référence, perruque, regard, essai : mes conseils de maquilleuse pour un maquillage cosplay réussi, et comment réserver le vôtre près de Bordeaux.",
+    resume: "Regard, sourcils, perruque, essai : les étapes pour que l'on reconnaisse votre personnage au premier coup d'œil.",
+    image: { src: "assets/conseils/cosplay-regard.jpg", w: 1200, h: 800, alt: "Cosplay de Violet Evergarden : frange blonde, regard tourné au loin et broche émeraude au col", legende: "Cosplay de Violet Evergarden : un maquillage discret, où tout passe par le regard." },
+    intro: "Le costume se voit de loin, mais sur les photos, c'est le visage que l'on regarde. Le maquillage fait le lien entre vous et votre personnage. Voici comment le réussir, que vous le fassiez vous-même ou que vous le confiiez à une maquilleuse.",
+    sections: [
+      ["Partir du personnage", `<p>Avant de sortir les pinceaux, rassemblez trois ou quatre images de votre personnage&nbsp;: de face, de profil, et celle où on le reconnaît tout de suite. Puis notez les détails qui le rendent unique.</p>
+        ${ul([
+          "<strong>Le regard</strong>&nbsp;: grand et rond, étiré, fatigué, menaçant&nbsp;?",
+          "<strong>Les sourcils</strong>&nbsp;: fins ou épais, droits ou arqués&nbsp;? Ils changent toute l'expression.",
+          "<strong>Le signe distinctif</strong>&nbsp;: une cicatrice, un tatouage, un grain de beauté, des joues très roses."
+        ])}
+        <p>Si ces trois points sont réussis, on reconnaît le personnage, même avec un maquillage très simple.</p>`],
+      ["Naturel, animé ou fantastique : trouver le bon style", `${ul([
+          "<strong>Naturel</strong>&nbsp;: le personnage a un visage humain, comme dans un film ou une série. On unifie le teint, on redessine les sourcils, et c'est déjà lui.",
+          "<strong>Animé</strong>&nbsp;: les yeux prennent toute la place. On agrandit le regard, et on garde le nez et la bouche discrets.",
+          "<strong>Fantastique</strong>&nbsp;: elfe, fée ou créature. On ose la couleur, les reflets irisés et les accessoires, comme des oreilles pointues."
+        ])}
+        ${fig({ src: "assets/portfolio/artistique-2.jpg", w: 900, h: 1200, alt: "Maquillage de fée : paupières roses et blanches irisées, lèvres rosées, oreilles d'elfe et couronne de fleurs", legende: "Une fée aux paupières roses et blanches irisées.", portrait: true })}`],
+      ["Accorder le maquillage à la perruque", `<p>Une perruque rose, argentée ou très noire change les couleurs de votre visage. Essayez-la avant de choisir vos teintes.</p>
+        ${ul([
+          "<strong>Les sourcils</strong>&nbsp;: un mascara teinté ou un fard, un ton plus foncé que la perruque.",
+          "<strong>Le blush</strong>&nbsp;: pêche avec du blond ou du roux, rose froid avec du noir, du bleu ou de l'argenté.",
+          "<strong>Le teint</strong>&nbsp;: gardez votre carnation. Un personnage se reconnaît à ses couleurs, à son regard et à ses accessoires, pas à la teinte de votre peau."
+        ])}`],
+      ["Agrandir le regard, le secret des personnages d'animé", ul([
+        "Un crayon beige dans la muqueuse du bas&nbsp;: l'œil paraît tout de suite plus grand.",
+        "Un trait d'eye-liner qui descend légèrement au coin externe, pour un regard rond et doux, ou qui remonte, pour un regard perçant.",
+        "Un fard clair et satiné au centre de la paupière, et un brun doux dans le creux.",
+        "Des faux cils en petites touffes&nbsp;: les plus longues au milieu pour arrondir l'œil, à l'extérieur pour l'étirer."
+      ])],
+      ["Changer les traits avec les ombres", `<p>L'ombre et la lumière redessinent un visage, sans rien coller dessus. C'est ce qui permet d'incarner un personnage très différent de soi.</p>
+        ${ul([
+          "<strong>Pour durcir les traits</strong>&nbsp;: des sourcils plus épais et plus bas, une ombre sous les pommettes et le long de la mâchoire.",
+          "<strong>Pour les adoucir</strong>&nbsp;: des sourcils plus fins, un blush posé haut sur les joues, une touche de lumière sur l'arête du nez."
+        ])}
+        <p>Estompez longtemps&nbsp;: en photo, une ombre mal fondue se voit tout de suite.</p>`],
+      ["Faire un essai avant le jour J", `<p>Une semaine avant, maquillez-vous entièrement, avec la perruque. Prenez-vous en photo à la lumière du jour, puis au flash, et gardez le maquillage quelques heures&nbsp;: vous verrez ce qui bouge. Si vous utilisez une colle pour la première fois, essayez-la d'abord sur une toute petite zone de peau.</p>
+        <p>Pour que tout reste en place ensuite, voici <a href="conseils-maquillage-cosplay-convention.html">comment faire tenir son maquillage toute une journée de convention</a>.</p>`],
+      ["Se faire maquiller près de Bordeaux : comment ça se passe", `<p>Envie de vous laisser faire&nbsp;? Chez FreyAge, un maquillage cosplay dure environ 1&nbsp;h&nbsp;30 et coûte 95&nbsp;€, à Mérignac, tout près de Bordeaux.</p>
+        <ol>
+          <li>Vous m'envoyez des images de votre personnage, avec une photo du costume et de la perruque.</li>
+          <li>On choisit ensemble ce qu'on garde et ce qu'on adapte à votre visage.</li>
+          <li>Le jour du rendez-vous, vous venez avec votre perruque et un haut qui ne s'enlève pas par la tête.</li>
+          <li>Il ne vous reste plus qu'à enfiler le costume.</li>
+        </ol>
+        <p>Pour une convention à Bordeaux, comme Animasia ou le Bordeaux Geekfest, pensez à réserver quelques semaines avant.</p>`],
+      ["Vos questions", `<h3>Faut-il déjà avoir le costume&nbsp;?</h3>
+        <p>Non. Une photo suffit pour accorder les couleurs.</p>
+        <h3>C'est mon premier cosplay, par quel personnage commencer&nbsp;?</h3>
+        <p>Choisissez un personnage que vous aimez vraiment, avec un visage humain. On se concentre sur le regard et les sourcils, et l'effet est déjà là.</p>
+        <h3>Et si mon personnage ne me ressemble pas du tout&nbsp;?</h3>
+        <p>C'est tout le plaisir du cosplay. Avec les ombres, les sourcils et le regard, on va très loin, en respectant votre carnation.</p>`]
+    ],
+    cta: ["Quel personnage voulez-vous incarner&nbsp;?", "Dites-le-moi, je m'occupe du maquillage.",
+      [["index.html?prestation=Maquillage%20cosplay#rdv", "Réserver un maquillage cosplay"], ["conseils-cosplay-violet-evergarden-maquillage.html", "Le maquillage de Violet Evergarden"], ["portfolio.html", "Voir mes réalisations"]]]
+  },
+  {
+    slug: "conseils-cosplay-violet-evergarden-maquillage",
+    date: "2026-12-11",
+    titre: "Cosplay Violet Evergarden : le maquillage pas à pas",
+    title: "Cosplay Violet Evergarden : le maquillage pas à pas | FreyAge",
+    description: "Teint lumineux, grand regard calme, lèvres à peine rosées : le maquillage d'un cosplay Violet Evergarden pas à pas, et les détails qui font le personnage.",
+    resume: "Teint lumineux, grand regard calme, lèvres à peine rosées : retrouver le visage de Violet, pas à pas.",
+    image: { src: "assets/conseils/cosplay-violet-machine.jpg", w: 1200, h: 800, alt: "Cosplay de Violet Evergarden assise dans l'herbe, penchée sur une machine à écrire orange", legende: "Violet et sa machine à écrire." },
+    intro: "Violet Evergarden, c'est un visage calme, un grand regard clair et presque pas de couleur. C'est ce qui rend son maquillage délicat&nbsp;: il doit se voir en photo, sans que l'on ait l'air maquillée. Je l'ai incarnée le temps d'un shooting. Voici comment retrouver son visage.",
+    sections: [
+      ["Les détails qui font Violet", `${ul([
+          "<strong>Le regard</strong>&nbsp;: de grands yeux bleus, doux et un peu absents.",
+          "<strong>Les cheveux</strong>&nbsp;: blonds, avec une frange, tressés et relevés par des rubans rouges.",
+          "<strong>La broche émeraude</strong>, au col&nbsp;: la pièce à ne surtout pas oublier.",
+          "<strong>Les mains de métal</strong> et la machine à écrire, qui racontent son histoire en une seule photo."
+        ])}
+        ${fig({ src: "assets/conseils/cosplay-violet-broche.jpg", w: 1200, h: 800, alt: "Gros plan sur la broche émeraude portée au col d'une chemise blanche à jabot", legende: "La broche émeraude, impossible de l'oublier." })}`],
+      ["Le teint : lumineux, presque nu", ul([
+        "Un fond de teint fluide, exactement à votre teinte, en couche très fine. Inutile de vous pâlir&nbsp;: c'est un teint bien uniforme qui donne l'effet «&nbsp;animé&nbsp;».",
+        "Un peu de correcteur sous les yeux et autour du nez.",
+        "Une poudre très fine, seulement sur la zone T.",
+        "Un blush rose pâle, posé haut sur les joues. Pas de bronzer, pas de contour marqué."
+      ])],
+      ["Les sourcils : droits et tout doux", `<p>L'air impassible de Violet vient beaucoup de ses sourcils. Brossez-les, puis dessinez-les assez droits, sans angle, un ton plus foncé que la perruque. Si les vôtres sont bruns, un mascara à sourcils blond suffit à les adoucir.</p>`],
+      ["Les yeux : grands et calmes", `<ol>
+          <li>Un fard beige satiné sur toute la paupière.</li>
+          <li>Un brun clair dans le creux, bien fondu.</li>
+          <li>Un trait d'eye-liner brun, fin, prolongé de quelques millimètres presque à l'horizontale.</li>
+          <li>Un crayon beige dans la muqueuse du bas, pour agrandir l'œil.</li>
+          <li>Des faux cils en petites touffes, les plus longues au centre, et très peu de mascara en bas.</li>
+        </ol>
+        <p>Et les lentilles bleues&nbsp;? Elles sont facultatives. Si vous en portez, demandez conseil à un opticien, ne les prêtez jamais, et posez-les avant de vous maquiller.</p>`],
+      ["Les lèvres : à peine rosées", `<p>Un rose naturel, posé au centre puis estompé du bout du doigt. Pas de contour, pas de brillant.</p>`],
+      ["Perruque, broche, gants : l'ordre compte", `<ol>
+          <li>La chemise à col, avant le maquillage, pour ne pas tout abîmer en l'enfilant.</li>
+          <li>Le maquillage.</li>
+          <li>La perruque, puis une touche de poudre sous la frange.</li>
+          <li>La veste et la broche.</li>
+          <li>Les gants en tout dernier&nbsp;: avec des mains de métal, on ne peut plus rien retoucher&nbsp;!</li>
+        </ol>`],
+      ["L'expression fait le reste", `<p>Au début de l'histoire, Violet ne comprend pas les émotions. Puis, peu à peu, elle apprend à sourire. Pendant votre shooting, jouez les deux&nbsp;: un regard au loin, sans expression, puis un vrai sourire. Avec le même maquillage, les photos n'ont plus rien à voir.</p>
+        ${fig({ src: "assets/conseils/cosplay-violet-chat.jpg", w: 1200, h: 800, alt: "Cosplay de Violet Evergarden souriante, un chat noir avec une pâquerette sur la tête dans les bras", legende: "Violet sourit enfin. Le chat, lui, garde son sérieux." })}`]
+    ],
+    cta: ["Violet, ou un autre personnage&nbsp;?", "Dites-moi qui vous voulez incarner&nbsp;: je vous maquille à Mérignac, près de Bordeaux, pour votre convention ou votre shooting. 95&nbsp;€, environ 1&nbsp;h&nbsp;30.",
+      [["index.html?prestation=Maquillage%20cosplay#rdv", "Réserver un maquillage cosplay"], ["conseils-maquillage-cosplay-bordeaux.html", "Tous mes conseils de maquillage cosplay"], ["portfolio.html", "Voir mes réalisations"]]]
+  },
+  {
+    slug: "conseils-maquillage-cosplay-convention",
+    date: "2026-12-11",
+    titre: "Convention cosplay : faire tenir son maquillage toute la journée",
+    title: "Faire tenir son maquillage en convention cosplay | FreyAge",
+    description: "Chaleur, perruque, photos : comment faire tenir un maquillage cosplay toute une journée de convention, la trousse de retouche à emporter et le démaquillage du soir.",
+    resume: "Chaleur, perruque, photos : les bons gestes du matin, la trousse à emporter et le démaquillage du soir.",
+    image: { src: "assets/conseils/cosplay-violet-clairiere.jpg", w: 1200, h: 800, alt: "Cosplay de Violet Evergarden assise dans l'herbe, jupe blanche étalée, à côté d'une machine à écrire orange", legende: "En forêt comme en convention, tout se joue à la préparation." },
+    intro: "Une convention, c'est une journée entière debout, sous une perruque qui tient chaud, avec des dizaines de photos. Votre maquillage doit suivre. Voici comment le préparer, l'entretenir et l'enlever.",
+    sections: [
+      ["Le matin : préparer la peau", `<p>Nettoyez votre visage, puis hydratez-le avec une crème légère. Attendez dix minutes avant de commencer&nbsp;: sur une crème encore humide, le fond de teint glisse. Et gardez les nouveautés pour un autre jour, on ne découvre pas un produit le matin d'une convention.</p>`],
+      ["Fixer en couches fines", `<p>Une couche épaisse craque, plusieurs couches fines tiennent.</p>
+        ${ul([
+          "<strong>Sur les paupières</strong>&nbsp;: une base, puis les fards. Sans elle, la couleur file dans le pli.",
+          "<strong>Sur le teint</strong>&nbsp;: peu de fond de teint, de la poudre là où ça brille, un voile de spray fixateur, et on recommence si besoin.",
+          "<strong>Sur les joues</strong>&nbsp;: un blush crème, puis un blush poudre par-dessus.",
+          "<strong>Sur les yeux</strong>&nbsp;: un eye-liner et un mascara waterproof, surtout si vous allez voir la fin d'un animé triste."
+        ])}`],
+      ["S'habiller dans le bon ordre", `<ol>
+          <li>Tout ce qui passe par la tête, avant le maquillage.</li>
+          <li>Le maquillage, avec une vieille chemise ouverte sur les épaules pour protéger le costume.</li>
+          <li>Le filet et la perruque, puis un peu de poudre au bord du front.</li>
+          <li>Les accessoires, et les gants en dernier.</li>
+          <li>Le rouge à lèvres, juste avant de sortir… et après le petit-déjeuner&nbsp;!</li>
+        </ol>`],
+      ["Tenir toute la journée", ul([
+        "Tamponnez la transpiration avec un mouchoir, sans frotter.",
+        "Passez un papier buvard avant de remettre de la poudre, sinon elle fait des plaques.",
+        "Buvez à la paille pour garder vos lèvres.",
+        "Sortez prendre l'air de temps en temps&nbsp;: une pause au frais vaut mieux que trois retouches.",
+        "Si vous portez un masque ou une fausse barbe, vérifiez les bords dans un miroir avant chaque photo."
+      ])],
+      ["La trousse de retouche", `<p>Elle tient dans une petite pochette&nbsp;:</p>
+        ${ul([
+          "des papiers buvards et une poudre compacte&nbsp;;",
+          "des cotons-tiges et un mini-démaquillant, pour gommer une coulure sans tout refaire&nbsp;;",
+          "la colle à faux cils&nbsp;;",
+          "votre rouge à lèvres&nbsp;;",
+          "un mini spray fixateur&nbsp;;",
+          "des épingles à cheveux, pour la perruque&nbsp;;",
+          "une photo de votre personnage, pour vérifier les détails."
+        ])}`],
+      ["Paillettes et colle : les bons réflexes", `<p>Autour des yeux, n'utilisez que des paillettes cosmétiques&nbsp;: celles des loisirs créatifs sont trop coupantes. Pareil pour la colle, choisissez-la faite pour la peau. Et si ça pique ou si ça chauffe, on enlève.</p>`],
+      ["Le soir : tout enlever en douceur", `<p>Commencez par les yeux, avec un démaquillant biphasé&nbsp;: posez le coton trente secondes, puis glissez, sans frotter. Pour le teint, une huile ou un baume, puis un nettoyant doux. Finissez par une bonne couche de crème.</p>
+        <p>Après un week-end de maquillage, un <a href="soins-visage-bruges.html">soin du visage</a> fait beaucoup de bien.</p>`]
+    ],
+    cta: ["Et si vous arriviez déjà maquillé(e)&nbsp;?", "Je m'occupe de votre maquillage cosplay à Mérignac, près de Bordeaux&nbsp;: 95&nbsp;€, environ 1&nbsp;h&nbsp;30. Envoyez-moi votre personnage et la date de votre convention.",
+      [["index.html?prestation=Maquillage%20cosplay#rdv", "Réserver un maquillage cosplay"], ["conseils-maquillage-cosplay-bordeaux.html", "Réussir son personnage, étape par étape"], ["conseils-cosplay-violet-evergarden-maquillage.html", "Le maquillage de Violet Evergarden"]]]
+  },
   {
     slug: "conseils-maquillage-peau-mate",
     date: "2026-11-26",
@@ -240,7 +399,9 @@ function nav(courant) {
   return liens.map(([h, t]) => `      <a href="${h}"${h === courant ? ' aria-current="page"' : ""}>${t}</a>`).join("\n") + '\n      <a class="nav-rdv" href="index.html#rdv">Prendre rendez-vous</a>';
 }
 
-function page({ fichier, title, description, ogType, jsonld, courant, main }) {
+const LOGO = { src: "assets/logo.png", w: 458, h: 480, alt: "Logo FreyAge : une rune dorée au-dessus de deux ailes" };
+
+function page({ fichier, title, description, ogType, jsonld, courant, main, image = LOGO }) {
   const url = SITE + fichier;
   return `<!doctype html>
 <html lang="fr">
@@ -257,10 +418,10 @@ function page({ fichier, title, description, ogType, jsonld, courant, main }) {
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="https://freyage.fr/assets/logo.png">
-  <meta property="og:image:width" content="458">
-  <meta property="og:image:height" content="480">
-  <meta property="og:image:alt" content="Logo FreyAge : une rune dorée au-dessus de deux ailes">
+  <meta property="og:image" content="${SITE + image.src}">
+  <meta property="og:image:width" content="${image.w}">
+  <meta property="og:image:height" content="${image.h}">
+  <meta property="og:image:alt" content="${esc(image.alt)}">
   <meta name="theme-color" content="#566A4D">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>document.documentElement.className = "js";</script>
@@ -329,7 +490,7 @@ for (const a of ARTICLES) {
         <p class="article-meta"><time datetime="${a.date || DATE}">${dateFr(a.date || DATE)}</time>${a.modifie ? ` · mis à jour le <time datetime="${a.modifie}">${dateFr(a.modifie)}</time>` : ""} · ${minutes}&nbsp;min de lecture</p>
         <p class="section-note">${a.intro}</p>
       </header>
-
+${a.image ? "\n        " + fig(a.image, true) + "\n" : ""}
 ${corps}
 
       <aside class="article-cta">
@@ -345,8 +506,8 @@ ${autres.map(x => `          <li><a href="${x.slug}.html">${x.titre}</a></li>`).
         </ul>
       </nav>
     </article>`;
-  const jsonld = { "@context": "https://schema.org", "@type": "BlogPosting", headline: a.titre, description: a.description, datePublished: a.date || DATE, dateModified: a.modifie || a.date || DATE, inLanguage: "fr-FR", mainEntityOfPage: SITE + fichier, url: SITE + fichier, image: SITE + "assets/logo.png", author: ORGA, publisher: ORGA };
-  fs.writeFileSync(path.join(R, fichier), page({ fichier, title: a.title, description: a.description, ogType: "article", jsonld, courant: null, main }));
+  const jsonld = { "@context": "https://schema.org", "@type": "BlogPosting", headline: a.titre, description: a.description, datePublished: a.date || DATE, dateModified: a.modifie || a.date || DATE, inLanguage: "fr-FR", mainEntityOfPage: SITE + fichier, url: SITE + fichier, image: SITE + (a.image || LOGO).src, author: ORGA, publisher: ORGA };
+  fs.writeFileSync(path.join(R, fichier), page({ fichier, title: a.title, description: a.description, ogType: "article", jsonld, courant: null, main, image: a.image }));
   console.log(fichier, "·", mots, "mots ·", minutes, "min");
 }
 
@@ -354,7 +515,7 @@ ${autres.map(x => `          <li><a href="${x.slug}.html">${x.titre}</a></li>`).
 {
   const fichier = "conseils.html";
   const title = "Conseils maquillage et soins du visage | FreyAge, près de Bordeaux";
-  const description = "Les conseils de FreyAge : fond de teint pour peau noire ou métisse, mariée orientale, préparer sa peau avant le mariage, paupières tombantes ou sans pli.";
+  const description = "Les conseils de FreyAge : maquillage cosplay, fond de teint pour peau noire ou métisse, mariée orientale, préparer sa peau avant le mariage, paupières tombantes.";
   const main = `    <div class="wrap page-dediee">
       <header class="section-head">
         <p class="eyebrow"><svg class="rune-icon"><use href="#rune"/></svg>Conseils</p>
