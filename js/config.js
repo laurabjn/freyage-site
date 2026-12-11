@@ -145,6 +145,10 @@ window.FREYAGE = {
         { nom: "Maquillage sophistiqué", duree: 90, prix: "85 €" },
         { nom: "Maquillage invitée", duree: 60, prix: "75 €" },
         { nom: "Maquillage shooting photo", duree: 90, prix: "95 €" },
+        {
+          nom: "Maquillage cosplay", duree: 90, prix: "95 €",
+          description: "Pour une convention, un shooting ou une soirée costumée : un maquillage pensé pour votre personnage, votre perruque et votre costume."
+        },
         { nom: "Maquillage mariée + essai", duree: 90, prix: "200 € ou 480 €", lien: "mariage.html" }
       ]
     },
