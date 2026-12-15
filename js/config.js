@@ -267,7 +267,7 @@ window.FREYAGE = {
       // description : ce qui est possible, affiché sous le nom sur la carte (Laura ne peint pas à main levée).
       supplements: [
         { nom: "French classique", duree: 15, prix: "+10 €" },
-        { nom: "Babyboomer", duree: 20, prix: "+15 €" },
+        { nom: "Babyboomer", duree: 20, prix: "+15 €", description: "Dégradé du rose au blanc" },
         { nom: "Effet chrome", duree: 10, prix: "+10 €", description: "Reflet miroir or, argent, rose, nacré ou bronze" },
         { nom: "Cat eye", duree: 15, prix: "+10 €", description: "Reflet magnétique qui bouge avec la lumière" },
         { nom: "Nail art simple", duree: 5, parOngle: true, prix: "+3 € par ongle", description: "Paillettes, points, strass ou petit sticker" },
