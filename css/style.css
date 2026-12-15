@@ -390,6 +390,13 @@ legend { padding: 0; margin-bottom: 20px; font: 400 1.3rem var(--serif); }
 .acces-lien { margin: 20px 0 0; }
 .avis-appel { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
 .avis-appel a { font-weight: 500; white-space: nowrap; }
+.avis { margin: 28px 0 0; padding: 20px 24px; background: var(--ivory); border-left: 3px solid var(--gold); }
+.apropos-text .avis p { margin: 0; }
+.avis-etoiles { color: var(--gold-text); letter-spacing: .12em; font-size: 1rem !important; }
+.avis-note { letter-spacing: 0; font-size: .875rem; color: var(--muted); }
+.avis blockquote { margin: 8px 0 10px; font: italic 400 1.05rem/1.7 var(--serif); }
+.avis blockquote p { font-size: inherit !important; }
+.avis figcaption { font-size: .9375rem; color: var(--muted); }
 .footer-liens { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 
 /* Legal page */
