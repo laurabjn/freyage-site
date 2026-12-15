@@ -18,6 +18,77 @@ const fig = (i, premiere) => `<figure class="article-photo${i.portrait ? " portr
 
 const ARTICLES = [
   {
+    slug: "conseils-poser-press-on",
+    date: "2026-12-15",
+    titre: "Press-on : comment les poser, les faire tenir et les retirer",
+    title: "Poser ses press-on : pose, tenue et retrait | FreyAge",
+    description: "Préparer l'ongle, trouver la bonne taille, poser, faire tenir et retirer ses press-on sans abîmer ses ongles : mes conseils pas à pas pour des faux ongles impeccables.",
+    resume: "Préparer l'ongle, trouver la bonne taille, poser, faire tenir et retirer sans rien abîmer.",
+    image: { src: "assets/conseils/press-on-nude-or.jpg", w: 1200, h: 800, alt: "Press-on nude et or en amande faits main sur leur carte : french et ongles pailletés dorés, étoiles dorées et perle", legende: "Mon set nude et or, prêt à être posé." },
+    intro: "Les press-on sont des faux ongles prêts à poser, que l'on met soi-même, à la maison, en quelques minutes. Bien posés, ils ont l'air de vrais ongles. Voici comment les préparer, les poser, les faire tenir, puis les retirer en douceur.",
+    sections: [
+      ["Préparer vos ongles", `<p>C'est l'étape qui fait toute la différence&nbsp;: sur un ongle propre et sec, le press-on tient bien mieux.</p>
+        <ol>
+          <li>Lavez-vous les mains, puis séchez-les bien.</li>
+          <li>Repoussez doucement les cuticules avec le bâtonnet&nbsp;: le press-on se pose sur l'ongle, pas sur la peau.</li>
+          <li>Si vos ongles sont longs, raccourcissez-les un peu&nbsp;: le press-on doit les couvrir entièrement.</li>
+          <li>Passez la mini lime très légèrement sur la surface, juste pour la rendre mate. Inutile d'appuyer.</li>
+          <li>Nettoyez chaque ongle avec la lingette, pour enlever la poussière et le gras.</li>
+        </ol>
+        <p>Ensuite, plus de crème ni d'huile sur les mains avant la pose&nbsp;: elles empêchent l'adhésif d'accrocher.</p>`],
+      ["Trouver la bonne taille pour chaque doigt", `<p>Avant de coller quoi que ce soit, posez chaque press-on sur son ongle, à blanc, pour vérifier.</p>
+        ${ul([
+          "<strong>Le bon press-on</strong> couvre votre ongle d'un bord à l'autre, sans toucher la peau, et suit sa courbe.",
+          "<strong>Trop étroit</strong>, il se soulève sur les côtés et se décolle vite.",
+          "<strong>Entre deux tailles</strong>, prenez la plus grande et limez légèrement les côtés."
+        ])}
+        <p>Avec mes <a href="press-on.html">press-on sur mesure</a>, cette étape est déjà faite&nbsp;: grâce au kit de mesure, chaque ongle a sa taille.</p>`],
+      ["Poser vos press-on", `<ol>
+          <li>Collez une pastille adhésive sur votre ongle, appuyez, puis retirez le film du dessus.</li>
+          <li>Placez le press-on contre la cuticule, légèrement incliné, puis abaissez-le vers le bout du doigt.</li>
+          <li>Appuyez fermement 20 à 30&nbsp;secondes, au centre puis sur les côtés.</li>
+          <li>Passez au doigt suivant&nbsp;: un ongle à la fois.</li>
+        </ol>
+        <p>Si le press-on bouge ou sonne creux quand vous tapotez dessus, l'adhésif n'a pas pris partout&nbsp;: retirez-le tout de suite et recommencez avec une nouvelle pastille.</p>
+        ${fig({ src: "assets/portfolio/presson-givre-1.jpg", w: 900, h: 1200, alt: "Press-on Forêt givrée faits main sur leur carte, bleu nuit, argent et blanc laiteux, avec étoiles, lune et perles, à côté de la carte FreyAge", legende: "Forêt givrée&nbsp;: dix press-on, un pour chaque doigt.", portrait: true })}`],
+      ["Pastilles ou colle : laquelle choisir&nbsp;?", `${ul([
+          "<strong>Les pastilles adhésives</strong>, comprises dans le kit de pose, se posent vite et s'enlèvent facilement. Elles tiennent quelques jours&nbsp;: parfait pour une soirée, un week-end ou un mariage.",
+          "<strong>La colle pour faux ongles</strong> tient plus longtemps, souvent une à deux semaines, mais le retrait demande plus de patience. Elle n'est pas fournie&nbsp;: si vous en utilisez une, prenez une colle faite pour les ongles, jamais une colle de bricolage."
+        ])}
+        <p>Pour une première fois, commencez par les pastilles&nbsp;: vous vous habituez à vos press-on, et vous les reposez facilement.</p>`],
+      ["Les faire tenir plus longtemps", ul([
+        "Évitez l'eau chaude, le bain et la vaisselle pendant la première heure.",
+        "Mettez des gants pour la vaisselle et le ménage.",
+        "Ne vous servez pas de vos ongles comme d'outils&nbsp;: pour ouvrir une canette ou décoller une étiquette, utilisez la pulpe du doigt.",
+        "Si un press-on se soulève, ne le laissez pas comme ça&nbsp;: l'eau pourrait passer dessous. Retirez-le, nettoyez l'ongle et reposez-le avec une nouvelle pastille."
+      ])],
+      ["Les retirer sans abîmer vos ongles", `<p>La règle d'or&nbsp;: on ne tire jamais. Arracher un press-on, c'est le meilleur moyen d'abîmer son ongle.</p>
+        <ol>
+          <li>Faites tremper vos doigts 5 à 10&nbsp;minutes dans de l'eau tiède savonneuse.</li>
+          <li>Glissez doucement le bâtonnet sous le bord du press-on, par le côté, et soulevez petit à petit.</li>
+          <li>S'il résiste, retrempez quelques minutes. Une goutte d'huile autour de l'ongle aide l'eau à passer.</li>
+          <li>Enlevez les restes d'adhésif, sur votre ongle comme à l'intérieur du press-on.</li>
+        </ol>
+        <p>Avec de la colle, le trempage sera plus long&nbsp;: prenez votre temps.</p>`],
+      ["Les réutiliser et les ranger", `<p>Bien retirés, vos press-on se reposent plusieurs fois.</p>
+        ${ul([
+          "Nettoyez l'intérieur et laissez-les sécher.",
+          "Rangez-les sur leur carte, dans l'ordre de vos doigts, pour retrouver les tailles sans chercher.",
+          "Gardez-les dans leur boîte, à l'abri du soleil et de la chaleur."
+        ])}`],
+      ["Vos questions", `<h3>Les press-on abîment-ils les ongles&nbsp;?</h3>
+        <p>Ce qui abîme l'ongle, c'est surtout de les arracher. Retirés en douceur, après un trempage, ils se décollent sans forcer.</p>
+        <h3>Combien de temps tiennent-ils&nbsp;?</h3>
+        <p>Cela dépend de l'adhésif, de vos ongles et de vos activités. Avec les pastilles, comptez quelques jours&nbsp;; avec de la colle, souvent une à deux semaines.</p>
+        <h3>Peut-on les poser sur du vernis&nbsp;?</h3>
+        <p>Mieux vaut les poser sur l'ongle nu&nbsp;: sur du vernis, l'adhésif accroche moins bien, et le vernis risque de partir avec le press-on.</p>
+        <h3>Je n'ai jamais porté de faux ongles, par quoi commencer&nbsp;?</h3>
+        <p>Par une longueur courte, de 2 à 4&nbsp;mm, et une forme arrondie ou en amande. On s'y habitue très vite.</p>`]
+    ],
+    cta: ["Envie de press-on faits pour vos ongles&nbsp;?", "Je les crée à la main, à vos mesures, de 45 à 95&nbsp;€, kit de pose compris. À récupérer à Mérignac ou à Bruges, ou envoyés en lettre suivie.",
+      [["contact.html?objet=presson", "Décrire mon projet"], ["press-on.html", "Découvrir les press-on sur mesure"], ["portfolio.html", "Voir mes réalisations"]]]
+  },
+  {
     slug: "conseils-maquillage-cosplay-bordeaux",
     date: "2026-12-11",
     titre: "Maquillage cosplay : réussir son personnage, étape par étape",
@@ -514,13 +585,13 @@ ${autres.map(x => `          <li><a href="${x.slug}.html">${x.titre}</a></li>`).
 // Page d'accueil de la rubrique
 {
   const fichier = "conseils.html";
-  const title = "Conseils maquillage et soins du visage | FreyAge, près de Bordeaux";
-  const description = "Les conseils de FreyAge : maquillage cosplay, fond de teint pour peau noire ou métisse, mariée orientale, préparer sa peau avant le mariage, paupières tombantes.";
+  const title = "Conseils maquillage, soins et ongles | FreyAge, près de Bordeaux";
+  const description = "Les conseils de FreyAge : poser ses press-on, maquillage cosplay, fond de teint pour peau noire ou métisse, mariée orientale, préparer sa peau avant le mariage, paupières tombantes.";
   const main = `    <div class="wrap page-dediee">
       <header class="section-head">
         <p class="eyebrow"><svg class="rune-icon"><use href="#rune"/></svg>Conseils</p>
-        <h1 class="page-title">Conseils maquillage et soins</h1>
-        <p class="section-note">Mes conseils de maquillage et de soin, pour votre quotidien comme pour les grands jours.</p>
+        <h1 class="page-title">Conseils maquillage, soins et ongles</h1>
+        <p class="section-note">Mes conseils de maquillage, de soin et d'ongles, pour votre quotidien comme pour les grands jours.</p>
       </header>
 
       <ul class="articles">
