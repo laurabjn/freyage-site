@@ -264,14 +264,15 @@ window.FREYAGE = {
       ],
       // Suppléments à cocher dans le formulaire ; leur durée s'ajoute pour trouver un créneau assez long.
       // parOngle : durée par ongle, multipliée par le nombre d'ongles choisi (le prestige est estimé à 15 min par ongle).
+      // description : ce qui est possible, affiché sous le nom sur la carte (Laura ne peint pas à main levée).
       supplements: [
         { nom: "French classique", duree: 15, prix: "+10 €" },
         { nom: "Babyboomer", duree: 20, prix: "+15 €" },
-        { nom: "Effet chrome", duree: 10, prix: "+10 €" },
-        { nom: "Cat eye", duree: 15, prix: "+10 €" },
-        { nom: "Nail art simple", duree: 5, parOngle: true, prix: "+3 € par ongle" },
-        { nom: "Nail art élaboré", duree: 15, parOngle: true, prix: "+5 € par ongle" },
-        { nom: "Nail art prestige", duree: 15, parOngle: true, prix: "dès 8 € par ongle, selon la création" }
+        { nom: "Effet chrome", duree: 10, prix: "+10 €", description: "Reflet miroir or, argent, rose, nacré ou bronze" },
+        { nom: "Cat eye", duree: 15, prix: "+10 €", description: "Reflet magnétique qui bouge avec la lumière" },
+        { nom: "Nail art simple", duree: 5, parOngle: true, prix: "+3 € par ongle", description: "Paillettes, points, strass ou petit sticker" },
+        { nom: "Nail art élaboré", duree: 15, parOngle: true, prix: "+5 € par ongle", description: "Stamping, décalcomanie, dentelle ou dégradé pailleté" },
+        { nom: "Nail art prestige", duree: 15, parOngle: true, prix: "dès 8 € par ongle, selon la création", description: "Relief en gel 3D, perles, breloques, création sur mesure" }
       ]
     },
     {
@@ -293,10 +294,14 @@ window.FREYAGE = {
     { nom: "soiree-1", categorie: "Soirée", alt: "Smoky eyes marron et lèvres nude, de trois quarts" },
     { nom: "naturel-1", categorie: "Naturel", alt: "Maquillage cuivré aux lèvres terracotta, de trois quarts" },
     { nom: "avant-apres-1", categorie: "Avant / Après", largeur: 900, alt: "Avant et après : visage sans maquillage, puis maquillage de mariée doré sous plusieurs angles" },
+    { nom: "ongles-rouge-1", domaine: "Ongles", categorie: "Semi-permanent", alt: "Vernis semi-permanent rouge vif sur ongles courts, mains ornées de bagues" },
     { nom: "artistique-1", categorie: "Cosplay", alt: "Cosplay de fée : maquillage rose et blanc, oreilles d'elfe et couronne de fleurs" },
     { nom: "presson-noel-fetes-1", domaine: "Press-on", categorie: "Fêtes", alt: "Press-on bordeaux faits main sur leur carte, avec paillettes dorées, flocon blanc et sapins dorés, à côté de la carte FreyAge et de boules de Noël, décor de sapin" },
     { nom: "soiree-4", categorie: "Soirée", alt: "Regard doré, trait d'eye-liner et teint sculpté, de profil" },
+    { nom: "ongles-vert-1", domaine: "Ongles", categorie: "Semi-permanent", alt: "Vernis semi-permanent vert kaki très brillant sur ongles courts arrondis" },
     { nom: "cosplay-3", categorie: "Cosplay", alt: "Cosplay de Violet Evergarden souriante, un chat noir dans les bras" },
+    { nom: "ongles-bleu-1", domaine: "Ongles", categorie: "Semi-permanent", alt: "Vernis semi-permanent bleu nacré sur ongles courts arrondis" },
+    { nom: "ongles-noir-1", domaine: "Ongles", categorie: "Semi-permanent", largeur: 1200, alt: "Vernis semi-permanent noir brillant sur les deux mains, posées sur la lampe" },
     { nom: "mariee-3", categorie: "Mariée", alt: "Maquillage bohème aux tons cuivrés avec couronne de fleurs séchées" },
     { nom: "naturel-3", categorie: "Naturel", alt: "Maquillage doux aux tons dorés et lèvres rosées, de face" },
     { nom: "soiree-5", categorie: "Soirée", alt: "Eye-liner graphique, fard orangé et lèvres rouges, de face" },
@@ -326,12 +331,14 @@ window.FREYAGE = {
 };
 
 // Catégories pas encore ouvertes (ouvert: false) : carte prête mais cachée, sauf en aperçu (ex. ?apercu=ongles).
+// Leurs photos du portfolio (domaine = nom de la catégorie, ex. « Ongles ») restent cachées aussi.
 (function (C) {
   var q = typeof location !== "undefined" ? /[?&]apercu=([\w-]+)/.exec(location.search) : null;
   C.prestations.forEach(function (cat) {
     if (cat.ouvert !== false) return;
     if (q && q[1] === cat.id) { cat.apercu = true; return; }
     cat.items = []; cat.supplements = []; cat.mention = "";
+    if (C.realisations) C.realisations = C.realisations.filter(function (r) { return r.domaine !== cat.categorie; });
   });
 })(window.FREYAGE);
 
