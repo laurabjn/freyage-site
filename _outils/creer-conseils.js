@@ -52,8 +52,8 @@ const ARTICLES = [
         <p>Si le press-on bouge ou sonne creux quand vous tapotez dessus, l'adhésif n'a pas pris partout&nbsp;: retirez-le tout de suite et recommencez avec une nouvelle pastille.</p>
         ${fig({ src: "assets/portfolio/presson-givre-1.jpg", w: 900, h: 1200, alt: "Press-on Forêt givrée faits main sur leur carte, bleu nuit, argent et blanc laiteux, avec étoiles, lune et perles, à côté de la carte FreyAge", legende: "Forêt givrée&nbsp;: dix press-on, un pour chaque doigt.", portrait: true })}`],
       ["Pastilles ou colle : laquelle choisir&nbsp;?", `${ul([
-          "<strong>Les pastilles adhésives</strong>, comprises dans le kit de pose, se posent vite et s'enlèvent facilement. Elles tiennent quelques jours&nbsp;: parfait pour une soirée, un week-end ou un mariage.",
-          "<strong>La colle pour faux ongles</strong> tient plus longtemps, souvent une à deux semaines, mais le retrait demande plus de patience. Elle n'est pas fournie&nbsp;: si vous en utilisez une, prenez une colle faite pour les ongles, jamais une colle de bricolage."
+          "<strong>Les pastilles adhésives</strong>, comprises dans le kit de pose, se posent vite et s'enlèvent facilement. Elles tiennent environ une semaine&nbsp;: parfait pour un mariage, une soirée ou des vacances.",
+          "<strong>La colle pour faux ongles</strong> peut tenir plus longtemps, souvent jusqu'à deux semaines, mais le retrait demande plus de patience. Elle n'est pas fournie&nbsp;: si vous en utilisez une, prenez une colle faite pour les ongles, jamais une colle de bricolage."
         ])}
         <p>Pour une première fois, commencez par les pastilles&nbsp;: vous vous habituez à vos press-on, et vous les reposez facilement.</p>`],
       ["Les faire tenir plus longtemps", ul([
@@ -79,7 +79,7 @@ const ARTICLES = [
       ["Vos questions", `<h3>Les press-on abîment-ils les ongles&nbsp;?</h3>
         <p>Ce qui abîme l'ongle, c'est surtout de les arracher. Retirés en douceur, après un trempage, ils se décollent sans forcer.</p>
         <h3>Combien de temps tiennent-ils&nbsp;?</h3>
-        <p>Cela dépend de l'adhésif, de vos ongles et de vos activités. Avec les pastilles, comptez quelques jours&nbsp;; avec de la colle, souvent une à deux semaines.</p>
+        <p>Cela dépend de l'adhésif, de vos ongles et de vos activités. Avec les pastilles, comptez environ une semaine&nbsp;; avec de la colle, souvent jusqu'à deux semaines.</p>
         <h3>Peut-on les poser sur du vernis&nbsp;?</h3>
         <p>Mieux vaut les poser sur l'ongle nu&nbsp;: sur du vernis, l'adhésif accroche moins bien, et le vernis risque de partir avec le press-on.</p>
         <h3>Je n'ai jamais porté de faux ongles, par quoi commencer&nbsp;?</h3>
