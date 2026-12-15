@@ -253,8 +253,9 @@ window.FREYAGE = {
         { nom: "Mains : vernis semi-permanent", duree: 45, prix: "45 €" },
         { nom: "Mains : dépose semi-permanent + manucure", duree: 45, prix: "30 €", sansSupplement: true },
         { nom: "Mains : dépose + repose semi-permanent", duree: 75, prix: "50 €" },
-        { nom: "Mains : gainage gel sur ongle naturel", duree: 90, prix: "60 €" },
-        { nom: "Mains : remplissage gainage", duree: 90, prix: "55 €" },
+        // Gainage : pas proposé à l'ouverture (choix de Laura, 15/12/2026). Pour le proposer, enlever les // des deux lignes.
+        // { nom: "Mains : gainage gel sur ongle naturel", duree: 90, prix: "60 €" },
+        // { nom: "Mains : remplissage gainage", duree: 90, prix: "55 €" },
         { nom: "Mains : dépose gel + manucure", duree: 60, prix: "40 €", sansSupplement: true },
         { nom: "Pieds : beauté des pieds + vernis classique", duree: 30, prix: "30 €" },
         { nom: "Pieds : vernis semi-permanent", duree: 45, prix: "40 €" },
