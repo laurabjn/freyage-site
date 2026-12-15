@@ -252,13 +252,13 @@ window.FREYAGE = {
         { nom: "Mains : manucure + vernis classique", duree: 40, prix: "35 €" },
         { nom: "Mains : vernis semi-permanent", duree: 45, prix: "45 €" },
         { nom: "Mains : dépose semi-permanent + manucure", duree: 45, prix: "30 €", sansSupplement: true },
-        { nom: "Mains : dépose + repose semi-permanent", duree: 75, prix: "60 €" },
+        { nom: "Mains : dépose + repose semi-permanent", duree: 75, prix: "50 €" },
         { nom: "Mains : gainage gel sur ongle naturel", duree: 90, prix: "60 €" },
         { nom: "Mains : remplissage gainage", duree: 90, prix: "55 €" },
         { nom: "Mains : dépose gel + manucure", duree: 60, prix: "40 €", sansSupplement: true },
-        { nom: "Pieds : beauté des pieds + vernis classique", duree: 30, prix: "22 €" },
-        { nom: "Pieds : vernis semi-permanent", duree: 45, prix: "42 €" },
-        { nom: "Pieds : dépose + repose semi-permanent", duree: 75, prix: "50 €" },
+        { nom: "Pieds : beauté des pieds + vernis classique", duree: 30, prix: "30 €" },
+        { nom: "Pieds : vernis semi-permanent", duree: 45, prix: "40 €" },
+        { nom: "Pieds : dépose + repose semi-permanent", duree: 75, prix: "45 €" },
         { nom: "Pieds : dépose + beauté des pieds", duree: 45, prix: "30 €", sansSupplement: true }
       ],
       // Suppléments à cocher dans le formulaire ; leur durée s'ajoute pour trouver un créneau assez long.
