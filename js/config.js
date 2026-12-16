@@ -26,7 +26,7 @@ window.FREYAGE = {
   // annuaires : liens des fiches de l'établissement sur les annuaires (PagesJaunes, Mariages.net…),
   // repris dans les données pour Google (sameAs). Après un ajout : node _outils/generer-html.js
   lieux: {
-    merignac: { ville: "Mérignac", adresse: "6 rue du Plantey, 33700 Mérignac", prestations: "Maquillage et cours", annuaires: ["https://www.mariages.net/esthetique-coiffure-mariage/freyage--e443843"] },
+    merignac: { ville: "Mérignac", adresse: "6 rue du Plantey, 33700 Mérignac", prestations: "Maquillage, cours et ongles", annuaires: ["https://www.mariages.net/esthetique-coiffure-mariage/freyage--e443843"] },
     bruges: { ville: "Bruges", adresse: "39 rue du Réduit, 33520 Bruges", prestations: "Soins du visage et plasma froid", annuaires: ["https://www.pagesjaunes.fr/pros/65621662"] }
   },
 
@@ -240,6 +240,7 @@ window.FREYAGE = {
       id: "ongles",
       page: "ongles-semi-permanent-merignac.html",
       categorie: "Ongles",
+      lieu: "merignac",
       description: "Des mains soignées, jusqu'au bout des ongles.",
       // ouvert: false garde « Bientôt disponible » ; la carte ci-dessous est prête, visible en aperçu avec ?apercu=ongles.
       // Pour ouvrir : supprimez la ligne « ouvert: false », puis lancez node _outils/generer-html.js.
@@ -248,7 +249,6 @@ window.FREYAGE = {
       // Modèles à 10 € : à retirer à l'ouverture des ongles (supprimer noteLien et remettre la note d'origine).
       noteLien: { texte: "Devenir modèle", href: "contact.html?objet=modele" },
       noteAvant: true,
-      mention: "L'adresse vous est indiquée à la confirmation du rendez-vous.",
       items: [
         { nom: "Mains : manucure + vernis classique", duree: 40, prix: "35 €" },
         { nom: "Mains : vernis semi-permanent", duree: 45, prix: "45 €" },
