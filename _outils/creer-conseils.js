@@ -139,6 +139,7 @@ const ARTICLES = [
           <li>Il ne vous reste plus qu'à enfiler le costume.</li>
         </ol>
         <p>Pour une convention à Bordeaux, comme Animasia ou le Bordeaux Geekfest, pensez à réserver quelques semaines avant.</p>`],
+      ["Jusqu'au bout des ongles", `<p>Sur les photos, vos mains se voient aussi&nbsp;: posées sur un sabre, un éventail ou une lettre. Je crée des <a href="press-on.html#cosplay">press-on cosplay</a> aux couleurs de votre personnage, que vous posez vous-même le matin de la convention. Commandez-les au moins 3&nbsp;semaines avant.</p>`],
       ["Vos questions", `<h3>Faut-il déjà avoir le costume&nbsp;?</h3>
         <p>Non. Une photo suffit pour accorder les couleurs.</p>
         <h3>C'est mon premier cosplay, par quel personnage commencer&nbsp;?</h3>
@@ -232,6 +233,7 @@ const ARTICLES = [
           "des papiers buvards et une poudre compacte&nbsp;;",
           "des cotons-tiges et un mini-démaquillant, pour gommer une coulure sans tout refaire&nbsp;;",
           "la colle à faux cils&nbsp;;",
+          "des pastilles adhésives de rechange, si vous portez des <a href=\"conseils-poser-press-on.html\">press-on</a>&nbsp;;",
           "votre rouge à lèvres&nbsp;;",
           "un mini spray fixateur&nbsp;;",
           "des épingles à cheveux, pour la perruque&nbsp;;",
