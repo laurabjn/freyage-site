@@ -238,7 +238,7 @@ window.FREYAGE = {
     },
     {
       id: "ongles",
-      page: "ongles-semi-permanent-merignac-bruges.html",
+      page: "ongles-semi-permanent-merignac.html",
       categorie: "Ongles",
       description: "Des mains soignées, jusqu'au bout des ongles.",
       // ouvert: false garde « Bientôt disponible » ; la carte ci-dessous est prête, visible en aperçu avec ?apercu=ongles.
