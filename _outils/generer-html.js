@@ -35,7 +35,8 @@ const pages = {
   "plasma-froid.html": [["js/prestations.js", ["carte"], { categorie: "plasma-froid" }]],
   "soins-visage-bruges.html": [["js/prestations.js", ["carte"], { categorie: "soins" }]],
   "maquillage-toutes-carnations.html": [["js/prestations.js", ["carte"], { categorie: "maquillage" }]],
-  "cours-maquillage-merignac.html": [["js/prestations.js", ["carte"], { categorie: "cours-ateliers" }]]
+  "cours-maquillage-merignac.html": [["js/prestations.js", ["carte"], { categorie: "cours-ateliers" }]],
+  "ongles-semi-permanent-merignac-bruges.html": [["js/prestations.js", ["carte"], { categorie: "ongles" }]]
 };
 
 for (const [fichier, rendus] of Object.entries(pages)) {
@@ -125,6 +126,8 @@ for (const [fichier, rendus] of Object.entries(pages)) {
     "maquillage-toutes-carnations.html": Object.assign({ "@context": "https://schema.org" }, pageService("merignac", "Maquillage pour toutes les carnations", "Maquillage pour peaux noires, métissées, mates et asiatiques à Mérignac, près de Bordeaux : fond de teint adapté à la teinte et au sous-ton, technique adaptée à la forme des yeux.", cat("maquillage").items), { url: SITE + "maquillage-toutes-carnations.html" }),
     "cours-maquillage-merignac.html": Object.assign({ "@context": "https://schema.org" }, pageService("merignac", "Cours d'auto-maquillage", "Cours d'auto-maquillage personnalisé à Mérignac, près de Bordeaux : les gestes adaptés à votre visage, avec vos produits.", cours), { url: SITE + "cours-maquillage-merignac.html" }),
     "atelier-maquillage-evjf-bordeaux.html": Object.assign({ "@context": "https://schema.org" }, pageService("merignac", "Atelier maquillage EVJF", "Atelier maquillage de 2 heures pour un enterrement de vie de jeune fille, au domicile ou dans la location du groupe autour de Bordeaux, de 4 à 8 participantes.", evjf), { url: SITE + "atelier-maquillage-evjf-bordeaux.html" }),
+    // Ongles : pas d'adresse fixe, le rendez-vous a lieu à Mérignac ou à Bruges.
+    "ongles-semi-permanent-merignac-bruges.html": { "@context": "https://schema.org", "@type": "Service", name: "Ongles et vernis semi-permanent", serviceType: "Manucure et vernis semi-permanent", description: "Vernis semi-permanent, manucure et beauté des pieds à Mérignac et Bruges, près de Bordeaux, avec french, babyboomer, chrome, cat eye et nail art.", url: SITE + "ongles-semi-permanent-merignac-bruges.html", provider: [prestataire("merignac"), prestataire("bruges")], areaServed: ["Mérignac", "Bruges", "Bordeaux"], hasOfferCatalog: catalogue("Ongles", cat("ongles").items) },
     "mariage-oriental.html": Object.assign({ "@context": "https://schema.org" }, pageService("merignac", "Maquillage de mariage oriental", "Maquillage de mariée orientale à Mérignac et autour de Bordeaux : soirée du henné, mariage marocain, algérien, tunisien ou mixte, un maquillage pour chaque tenue, sur devis.", mariee), { url: SITE + "mariage-oriental.html" })
   };
   for (const [fichier, donnees] of Object.entries(jsonld)) {

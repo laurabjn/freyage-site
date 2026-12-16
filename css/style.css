@@ -131,6 +131,7 @@ legend:focus, h3:focus { outline: none; }
 .page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 24px 0 0; font-weight: 500; text-underline-offset: 4px; }
 .mini-galerie { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .mini-galerie img { width: 100%; }
+.mini-galerie.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 /* Un set par colonne sur ordinateur (vue d'ensemble puis gros plan), un set par ligne sur mobile. */
 .presson-photos { display: grid; grid-auto-flow: column; grid-template: auto auto auto / repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; }
 .presson-photos img { width: 100%; }

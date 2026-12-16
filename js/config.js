@@ -238,6 +238,7 @@ window.FREYAGE = {
     },
     {
       id: "ongles",
+      page: "ongles-semi-permanent-merignac-bruges.html",
       categorie: "Ongles",
       description: "Des mains soignées, jusqu'au bout des ongles.",
       // ouvert: false garde « Bientôt disponible » ; la carte ci-dessous est prête, visible en aperçu avec ?apercu=ongles.
@@ -272,7 +273,7 @@ window.FREYAGE = {
         { nom: "Cat eye", duree: 15, prix: "+10 €", description: "Reflet magnétique qui bouge avec la lumière" },
         { nom: "Nail art simple", duree: 5, parOngle: true, prix: "+3 € par ongle", description: "Paillettes, points, strass ou petit sticker" },
         { nom: "Nail art élaboré", duree: 15, parOngle: true, prix: "+5 € par ongle", description: "Stamping, décalcomanie, dentelle ou dégradé pailleté" },
-        { nom: "Nail art prestige", duree: 15, parOngle: true, prix: "dès 8 € par ongle, selon la création", description: "Relief en gel 3D, perles, breloques, création sur mesure" }
+        { nom: "Nail art prestige", duree: 15, parOngle: true, prix: "dès 8 € par ongle", description: "Relief en gel 3D, perles, breloques, création sur mesure" }
       ]
     },
     {
