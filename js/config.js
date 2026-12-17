@@ -57,7 +57,6 @@ window.FREYAGE = {
     titre: "Offres de Noël",
     affichage: { debut: "2026-12-01", fin: "2026-12-31" },
     liste: [
-      { nom: "Soin de fin d'année", remise: 15, prestations: ["Soin du visage personnalisé", "Rituel repulpant", "Rituel revitalisant"], rdv: { debut: "2026-12-01", fin: "2026-12-31" } },
       { nom: "Maquillage de fêtes", remise: 15, prestations: ["Maquillage soir", "Maquillage sophistiqué"], rdv: { debut: "2026-12-15", fin: "2026-12-31" } },
       { nom: "Calendrier de l'Avent", semaine: 1, quoi: "Cours d'auto-maquillage", remise: 15, categories: ["cours-ateliers"], demande: { debut: "2026-12-01", fin: "2026-12-07" }, rdvFin: "2027-01-31" },
       { nom: "Calendrier de l'Avent", semaine: 2, quoi: "Offre terminée", remise: 15, demande: { debut: "2026-12-08", fin: "2026-12-14" }, rdvFin: "2027-01-31" },
@@ -178,6 +177,11 @@ window.FREYAGE = {
       categorie: "Soins du visage",
       lieu: "merignac",
       description: "Des soins personnalisés pour une peau sublimée.",
+      // Fermés le 17/12/2026, le temps d'équiper Mérignac. Pour rouvrir : supprimez les lignes « ouvert », « note » et « noteLien »,
+      // remettez sur soins-visage-merignac.html le texte et les boutons de rendez-vous, puis lancez node _outils/generer-html.js.
+      ouvert: false,
+      note: "Bientôt disponible. En attendant, vous pouvez offrir un soin avec une carte cadeau.",
+      noteLien: { texte: "Offrir une carte cadeau", href: "carte-cadeau.html" },
       items: [
         {
           nom: "Soin du visage personnalisé", duree: 60, prix: "65 €",

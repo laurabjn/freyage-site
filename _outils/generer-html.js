@@ -109,7 +109,10 @@ for (const [fichier, rendus] of Object.entries(pages)) {
   };
   const pageService = (id, nom, description, items) => {
     const lieu = C.lieux[id];
-    return { "@type": "Service", name: nom, serviceType: nom, description, url: SITE, provider: prestataire(id), areaServed: [lieu.ville, "Bordeaux"], hasOfferCatalog: catalogue(nom, items) };
+    const service = { "@type": "Service", name: nom, serviceType: nom, description, url: SITE, provider: prestataire(id), areaServed: [lieu.ville, "Bordeaux"] };
+    // Catégorie fermée (ouvert: false) : pas de tarifs pour Google.
+    if (items.length) service.hasOfferCatalog = catalogue(nom, items);
+    return service;
   };
   const cat = id => C.prestations.find(c => c.id === id);
   const mariee = cat("maquillage").items.filter(i => i.lien === "mariage.html");
