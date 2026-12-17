@@ -10,6 +10,9 @@
   // Lien direct vers une demande, ex. contact.html?objet=mariee
   var demande = new URLSearchParams(window.location.search).get("objet");
   if (OBJETS[demande]) f.objet.value = demande;
+  // Set prêt à porter choisi sur press-on.html, ex. contact.html?objet=presson&set=Nude%20et%20or
+  var set = (new URLSearchParams(window.location.search).get("set") || "").slice(0, 60);
+  if (demande === "presson" && set && !f.message.value) f.message.value = "Set prêt à porter : " + set + "\nMa taille (XS, S, M ou L) : \nRetrait à Mérignac ou envoi en lettre suivie : ";
 
   function syncObjet() {
     var mariage = f.objet.value === "mariee";

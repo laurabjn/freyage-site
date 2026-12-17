@@ -140,6 +140,23 @@ legend:focus, h3:focus { outline: none; }
 .presson-photos img { width: 100%; }
 .presson-photos figcaption { grid-column: 1 / -1; grid-row-end: -1; margin-top: 4px; color: var(--muted); font-size: .95rem; text-underline-offset: 3px; }
 .presson-photos figcaption a { white-space: nowrap; }
+.sets-prets { list-style: none; margin: 20px 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; }
+.sets-prets li { display: flex; flex-direction: column; }
+.sets-prets img { width: 100%; height: auto; }
+.sets-prets h3 { font: 400 1.2rem var(--serif); margin: 12px 0 4px; }
+.sets-prets p { margin: 0 0 8px; font-size: .95rem; line-height: 1.5; color: var(--muted); }
+.sets-prets .set-prix { margin-top: auto; padding-top: 4px; color: var(--ink); }
+.sets-prets .set-prix b { font: 400 1.25rem var(--serif); color: var(--gold-text); margin-right: 6px; }
+.sets-prets .set-prix span { display: block; font-size: .85rem; color: var(--muted); }
+.sets-prets .btn { align-self: flex-start; }
+#tailles { font: 400 1.3rem var(--serif); margin: 36px 0 8px; }
+.tailles-wrap { overflow-x: auto; }
+.tailles { width: 100%; border-collapse: collapse; margin: 8px 0 16px; text-align: center; }
+.tailles caption { caption-side: bottom; padding-top: 8px; font-size: .9rem; color: var(--muted); text-align: left; }
+.tailles th, .tailles td { padding: 9px 8px; border-bottom: 1px solid var(--line); }
+.tailles thead th { font-weight: 500; font-size: .9rem; }
+.tailles tbody th { font: 400 1.1rem var(--serif); color: var(--gold-text); }
+.tailles .t-court { display: none; }
 .presson-video { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 20px 40px; align-items: center; }
 .presson-video video { display: block; width: 100%; height: auto; background: var(--sand); }
 .bloc { margin-top: clamp(40px, 6vw, 64px); }
@@ -440,6 +457,10 @@ legend { padding: 0; margin-bottom: 20px; font: 400 1.3rem var(--serif); }
   .btn-small { padding: 8px 12px; font-size: .9rem; }
   .fields, .formule-list { grid-template-columns: 1fr; }
   .mini-galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sets-prets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tailles th, .tailles td { padding: 9px 4px; }
+  .tailles .t-long { display: none; }
+  .tailles .t-court { display: inline; }
   .presson-photos { grid-auto-flow: row; grid-template: none / repeat(2, minmax(0, 1fr)); }
   .presson-photos figcaption { grid-row: auto; }
   .presson-video { grid-template-columns: minmax(0, 1fr); }

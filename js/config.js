@@ -296,7 +296,8 @@ window.FREYAGE = {
     { nom: "presson-noel-fetes-2", domaine: "Press-on", categorie: "Fêtes", alt: "Gros plan sur des press-on bordeaux : dégradé de paillettes dorées, flocon blanc en relief et sapins dorés, décor de sapin" },
     { nom: "presson-or-fetes-2", domaine: "Press-on", categorie: "Fêtes", alt: "Gros plan sur des press-on nude et or en amande : french pailletée dorée, étoile en métal doré, perle, étoiles et flocon dorés, décor de sapin" },
     { nom: "presson-cosy-fetes-2", domaine: "Press-on", categorie: "Fêtes", alt: "Gros plan sur des press-on nude rosé et vert sapin : sapin doré, guirlande aux petites boules rouges, tricot en relief entre deux filets dorés et houx aux baies dorées, décor de sapin" },
-    { nom: "presson-givre-hiver-2", domaine: "Press-on", categorie: "Fêtes", alt: "Gros plan sur des press-on Forêt givrée : chrome argent à gouttes de gel, paysage de neige et flocons sur bleu nuit, lune et étoiles dorées, strass et perles, décor de branches givrées" }
+    { nom: "presson-givre-hiver-2", domaine: "Press-on", categorie: "Fêtes", alt: "Gros plan sur des press-on Forêt givrée : chrome argent à gouttes de gel, paysage de neige et flocons sur bleu nuit, lune et étoiles dorées, strass et perles, décor de branches givrées" },
+    { nom: "presson-set-signature-1", domaine: "Press-on", categorie: "Prêts à porter", alt: "Press-on Nude signature faits main sur leur carte, ballerine de longueur moyenne, deux taupes avec french fine blanche, filet doré et bille dorée" }
   ]
 };
 
