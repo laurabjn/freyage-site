@@ -12,6 +12,14 @@ window.FREYAGE = {
   // Pour voir la page sans l'allumer : maintenance.html?apercu=maintenance
   maintenance: { actif: false, retour: "" },
 
+  // Bandeau d'annonce en haut de toutes les pages (js/haut.js), affiché jusqu'au jour « fin » inclus.
+  // Pour l'enlever plus tôt : annonce: null
+  annonce: {
+    texte: "FreyAge déménage à Mérignac : je vous reçois désormais au 6 rue du Plantey.",
+    lien: { texte: "Comment venir", href: "acces.html" },
+    fin: "2027-01-31"
+  },
+
   contact: {
     telephone: "06 99 11 78 38",
     email: "contact@freyage.fr",

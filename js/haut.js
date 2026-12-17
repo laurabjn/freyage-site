@@ -1,6 +1,28 @@
 // Bouton « Haut de page », affiché une fois la page défilée.
 (function () {
   "use strict";
+  // Bandeau d'annonce (config.js, « annonce »), au-dessus de l'en-tête, jusqu'à sa date de fin.
+  var annonce = window.FREYAGE && window.FREYAGE.annonce;
+  var enTete = document.querySelector(".site-header");
+  if (annonce && annonce.texte && enTete) {
+    var d = new Date();
+    var jour = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    if (!annonce.fin || jour <= annonce.fin) {
+      var bandeau = document.createElement("p");
+      bandeau.className = "annonce-site";
+      bandeau.textContent = annonce.texte;
+      var page = location.pathname.split("/").pop() || "index.html";
+      if (annonce.lien && annonce.lien.href !== page) {
+        var a = document.createElement("a");
+        a.href = annonce.lien.href;
+        a.textContent = annonce.lien.texte;
+        bandeau.appendChild(document.createTextNode(" "));
+        bandeau.appendChild(a);
+      }
+      enTete.parentNode.insertBefore(bandeau, enTete);
+    }
+  }
+
   // Menu compact sur téléphone et tablette.
   var entete = document.querySelector(".site-header");
   var boutonMenu = document.querySelector(".menu-bouton");
