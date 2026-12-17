@@ -26,8 +26,7 @@ window.FREYAGE = {
   // annuaires : liens des fiches de l'établissement sur les annuaires (PagesJaunes, Mariages.net…),
   // repris dans les données pour Google (sameAs). Après un ajout : node _outils/generer-html.js
   lieux: {
-    merignac: { ville: "Mérignac", adresse: "6 rue du Plantey, 33700 Mérignac", prestations: "Maquillage, cours et ongles", annuaires: ["https://www.mariages.net/esthetique-coiffure-mariage/freyage--e443843"] },
-    bruges: { ville: "Bruges", adresse: "39 rue du Réduit, 33520 Bruges", prestations: "Soins du visage et plasma froid", annuaires: ["https://www.pagesjaunes.fr/pros/65621662"] }
+    merignac: { ville: "Mérignac", adresse: "6 rue du Plantey, 33700 Mérignac", prestations: "Maquillage, cours, soins du visage et ongles", annuaires: ["https://www.mariages.net/esthetique-coiffure-mariage/freyage--e443843"] }
   },
 
   // Carte cadeau : montant minimum, et date jusqu'à laquelle l'accueil la met en avant (bandeau et section remontée).
@@ -61,7 +60,7 @@ window.FREYAGE = {
       { nom: "Soin de fin d'année", remise: 15, prestations: ["Soin du visage personnalisé", "Rituel repulpant", "Rituel revitalisant"], rdv: { debut: "2026-12-01", fin: "2026-12-31" } },
       { nom: "Maquillage de fêtes", remise: 15, prestations: ["Maquillage soir", "Maquillage sophistiqué"], rdv: { debut: "2026-12-15", fin: "2026-12-31" } },
       { nom: "Calendrier de l'Avent", semaine: 1, quoi: "Cours d'auto-maquillage", remise: 15, categories: ["cours-ateliers"], demande: { debut: "2026-12-01", fin: "2026-12-07" }, rdvFin: "2027-01-31" },
-      { nom: "Calendrier de l'Avent", semaine: 2, quoi: "Plasma froid, toutes les zones", remise: 15, categories: ["plasma-froid"], demande: { debut: "2026-12-08", fin: "2026-12-14" }, rdvFin: "2027-01-31" },
+      { nom: "Calendrier de l'Avent", semaine: 2, quoi: "Offre terminée", remise: 15, demande: { debut: "2026-12-08", fin: "2026-12-14" }, rdvFin: "2027-01-31" },
       { nom: "Calendrier de l'Avent", semaine: 3, quoi: "Maquillage jour, invitée et shooting photo", remise: 15, prestations: ["Maquillage jour", "Maquillage invitée", "Maquillage shooting photo"], demande: { debut: "2026-12-15", fin: "2026-12-20" }, rdvFin: "2027-01-31" },
       { nom: "Calendrier de l'Avent", semaine: 4, quoi: "Cartes cadeaux à −15 % au lieu de −10 %", carteCadeau: true, demande: { debut: "2026-12-21", fin: "2026-12-24" } }
     ]
@@ -175,9 +174,9 @@ window.FREYAGE = {
     },
     {
       id: "soins",
-      page: "soins-visage-bruges.html",
+      page: "soins-visage-merignac.html",
       categorie: "Soins du visage",
-      lieu: "bruges",
+      lieu: "merignac",
       description: "Des soins personnalisés pour une peau sublimée.",
       items: [
         {
@@ -192,48 +191,6 @@ window.FREYAGE = {
           nom: "Rituel revitalisant", duree: 90, prix: "90 €",
           description: "Un rituel en trois temps : un nettoyage de peau en profondeur, une séance de madérothérapie du visage, un massage aux outils en bois qui détend les traits, puis une séance de luminothérapie. Pour une peau nette, un teint lumineux et un vrai moment de détente. Contre-indications à la luminothérapie : grossesse, épilepsie, traitement photosensibilisant (certains antibiotiques, isotrétinoïne…), cancer en cours et maladies de peau sensibles à la lumière."
         }
-      ]
-    },
-    {
-      id: "plasma-froid",
-      page: "plasma-froid.html",
-      categorie: "Plasma froid",
-      lieu: "bruges",
-      description: "Des séances par zone, après un diagnostic personnalisé.",
-      mention: "Contre-indications : grossesse, allaitement, troubles mentaux en stade aigu, cancers. Une évaluation personnalisée est faite avant chaque séance.",
-      items: [
-        { nom: "Plasma froid : Visage entier", duree: 60, prix: "200 €" },
-        { nom: "Plasma froid : Contour des yeux", duree: 60, prix: "400 €" },
-        { nom: "Plasma froid : Front", duree: 30, prix: "100 €" },
-        { nom: "Plasma froid : Oreilles", duree: 45, prix: "120 €" },
-        { nom: "Plasma froid : Pavillon de l'oreille", duree: 30, prix: "90 €" },
-        { nom: "Plasma froid : Pattes-d'oie", duree: 60, prix: "200 €" },
-        { nom: "Plasma froid : Sillon", duree: 30, prix: "100 €" },
-        { nom: "Plasma froid : Nez", duree: 30, prix: "110 €" },
-        { nom: "Plasma froid : Lèvres", duree: 45, prix: "90 €" },
-        { nom: "Plasma froid : Contour de la bouche", duree: 45, prix: "120 €" },
-        { nom: "Plasma froid : Cou", duree: 30, prix: "100 €" },
-        { nom: "Plasma froid : Décolleté", duree: 30, prix: "120 €" },
-        { nom: "Plasma froid : Bosse de bison", duree: 30, prix: "150 €" },
-        { nom: "Plasma froid : Aisselles", duree: 30, prix: "100 €" },
-        { nom: "Plasma froid : Mains", duree: 30, prix: "120 €" },
-        { nom: "Plasma froid : Cheveux", duree: 30, prix: "120 €" },
-        { nom: "Plasma froid : Bras", duree: 30, prix: "300 €" },
-        { nom: "Plasma froid : Taches brunes", duree: 30, prix: "50 €" },
-        { nom: "Plasma froid : Excroissances", duree: 30, prix: "20 €" },
-        { nom: "Plasma froid : Culotte de cheval", duree: 30, prix: "300 €" },
-        { nom: "Plasma froid : Cuisses intérieur", duree: 30, prix: "300 €" },
-        { nom: "Plasma froid : Cuisses extérieur", duree: 30, prix: "300 €" },
-        { nom: "Plasma froid : Cuisses avant ou arrière", duree: 30, prix: "200 €" },
-        { nom: "Plasma froid : Dos", duree: 30, prix: "300 €" },
-        { nom: "Plasma froid : Fesses", duree: 30, prix: "300 €" },
-        { nom: "Plasma froid : Genoux", duree: 30, prix: "100 €" },
-        { nom: "Plasma froid : Acné", duree: 30, prix: "50 €" },
-        { nom: "Plasma froid : Acné dos", duree: 20, prix: "de 50 € à 300 €" },
-        { nom: "Plasma froid : Vergetures", duree: 30, prix: "de 50 € à 150 €" },
-        { nom: "Plasma froid : Cicatrices", duree: 30, prix: "Sur devis" },
-        { nom: "Plasma froid : Amincissement ventre", duree: 75, prix: "de 300 € à 400 €" },
-        { nom: "Plasma froid : Coudes", duree: 30, prix: "100 €" }
       ]
     },
     {
@@ -288,7 +245,7 @@ window.FREYAGE = {
   ],
 
   // Portfolio : fichiers dans assets/portfolio (nom.jpg et nom-mini.jpg).
-  // domaine : « Maquillage » si absent ; sinon par exemple « Ongles », « Press-on » ou « Plasma froid ».
+  // domaine : « Maquillage » si absent ; sinon par exemple « Ongles », « Press-on » ou « Soins ».
   // categorie : le style à l'intérieur du domaine (Mariée, Soirée, Avant / Après…).
   realisations: [
     { nom: "mariee-1", categorie: "Mariée", alt: "Maquillage de mariée lumineux avec trait d'eye-liner, diadème et collier en cristal" },

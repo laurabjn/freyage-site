@@ -85,7 +85,7 @@ const ARTICLES = [
         <h3>Je n'ai jamais porté de faux ongles, par quoi commencer&nbsp;?</h3>
         <p>Par une longueur courte, de 2 à 4&nbsp;mm, et une forme arrondie ou en amande. On s'y habitue très vite.</p>`]
     ],
-    cta: ["Envie de press-on faits pour vos ongles&nbsp;?", "Je les crée à la main, à vos mesures, de 45 à 95&nbsp;€, kit de pose compris. À récupérer à Mérignac ou à Bruges, ou envoyés en lettre suivie.",
+    cta: ["Envie de press-on faits pour vos ongles&nbsp;?", "Je les crée à la main, à vos mesures, de 45 à 95&nbsp;€, kit de pose compris. À récupérer à Mérignac, ou envoyés en lettre suivie.",
       [["contact.html?objet=presson", "Décrire mon projet"], ["press-on.html", "Découvrir les press-on sur mesure"], ["portfolio.html", "Voir mes réalisations"]]]
   },
   {
@@ -241,7 +241,7 @@ const ARTICLES = [
         ])}`],
       ["Paillettes et colle : les bons réflexes", `<p>Autour des yeux, n'utilisez que des paillettes cosmétiques&nbsp;: celles des loisirs créatifs sont trop coupantes. Pareil pour la colle, choisissez-la faite pour la peau. Et si ça pique ou si ça chauffe, on enlève.</p>`],
       ["Le soir : tout enlever en douceur", `<p>Commencez par les yeux, avec un démaquillant biphasé&nbsp;: posez le coton trente secondes, puis glissez, sans frotter. Pour le teint, une huile ou un baume, puis un nettoyant doux. Finissez par une bonne couche de crème.</p>
-        <p>Après un week-end de maquillage, un <a href="soins-visage-bruges.html">soin du visage</a> fait beaucoup de bien.</p>`]
+        <p>Après un week-end de maquillage, un <a href="soins-visage-merignac.html">soin du visage</a> fait beaucoup de bien.</p>`]
     ],
     cta: ["Et si vous arriviez déjà maquillé(e)&nbsp;?", "Je m'occupe de votre maquillage cosplay à Mérignac, près de Bordeaux&nbsp;: 95&nbsp;€, environ 1&nbsp;h&nbsp;30. Envoyez-moi votre personnage et la date de votre convention.",
       [["index.html?prestation=Maquillage%20cosplay#rdv", "Réserver un maquillage cosplay"], ["conseils-maquillage-cosplay-bordeaux.html", "Réussir son personnage, étape par étape"], ["conseils-cosplay-violet-evergarden-maquillage.html", "Le maquillage de Violet Evergarden"]]]
@@ -321,7 +321,7 @@ const ARTICLES = [
       ["Fixer sans dessécher", `<p>Plutôt qu'une couche de poudre, terminez par une brume fixante ou hydratante&nbsp;: le maquillage tient et la peau garde son éclat. Dans la journée, un papier matifiant suffit pour les retouches.</p>`]
     ],
     cta: ["Un maquillage adapté à votre peau", "Pour une occasion, je vous maquille avec des textures choisies pour votre peau. Pour apprendre les bons gestes au quotidien, le cours d'auto-maquillage reprend tout cela avec vos propres produits. Et pour préparer la peau, le soin du visage ou le rituel repulpant lui redonnent confort et éclat.",
-      [["index.html#rdv", "Prendre rendez-vous"], ["cours-maquillage-merignac.html", "Les cours d'auto-maquillage"], ["soins-visage-bruges.html", "Les soins du visage"]]]
+      [["index.html#rdv", "Prendre rendez-vous"], ["cours-maquillage-merignac.html", "Les cours d'auto-maquillage"], ["soins-visage-merignac.html", "Les soins du visage"]]]
   },
   {
     slug: "conseils-fond-de-teint-peau-noire-metisse",
@@ -409,8 +409,7 @@ const ARTICLES = [
       ["3 mois avant : poser les bases", ul([
         "Adoptez une routine simple, matin et soir&nbsp;: un nettoyant doux, un soin hydratant adapté à votre peau, et une protection solaire le matin.",
         "Buvez régulièrement et soignez votre sommeil&nbsp;: ça se voit sur la peau.",
-        "<strong>Prévoyez un soin du visage par mois jusqu'au mariage.</strong> C'est la régularité qui fait la différence&nbsp;: votre peau s'habitue, gagne en éclat, et on ajuste le soin au fil des séances selon ses besoins.",
-        "Si vous pensez au plasma froid, parlez-m'en dès maintenant&nbsp;: après un diagnostic, nous verrons ensemble s'il vous convient et à quel moment le programmer, pour que votre peau soit reposée le jour&nbsp;J."
+        "<strong>Prévoyez un soin du visage par mois jusqu'au mariage.</strong> C'est la régularité qui fait la différence&nbsp;: votre peau s'habitue, gagne en éclat, et on ajuste le soin au fil des séances selon ses besoins."
       ])],
       ["1 à 2 mois avant : l'essai maquillage", ul([
         "Faites votre essai maquillage, idéalement avec votre coiffure, ou une photo de la coiffure prévue.",
@@ -432,8 +431,8 @@ const ARTICLES = [
         "Le matin&nbsp;: un visage propre et hydraté, sans fond de teint ni autobronzant, et un baume sur les lèvres. Je m'occupe du reste."
       ])]
     ],
-    cta: ["Prendre soin de votre peau avant le grand jour", "Je vous reçois à Bruges pour votre soin du visage mensuel et le plasma froid, et à Mérignac pour l'essai et le maquillage de mariée.",
-      [["mariage.html", "Voir les formules mariée"], ["soins-visage-bruges.html", "Les soins du visage"], ["plasma-froid.html", "Le plasma froid"]]]
+    cta: ["Prendre soin de votre peau avant le grand jour", "Je vous reçois à Mérignac pour votre soin du visage mensuel, l'essai et le maquillage de mariée.",
+      [["mariage.html", "Voir les formules mariée"], ["soins-visage-merignac.html", "Les soins du visage"]]]
   },
   {
     slug: "conseils-maquillage-paupieres-tombantes",

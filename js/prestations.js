@@ -13,7 +13,7 @@
     return h + " h" + (m ? " " + String(m).padStart(2, "0") : "");
   }
 
-  // Une page dédiée n'affiche que sa catégorie, ex. data-categorie="plasma-froid".
+  // Une page dédiée n'affiche que sa catégorie, ex. data-categorie="soins".
   var carte = document.getElementById("carte");
   var seule = carte.dataset.categorie;
   var categories = C.prestations.filter(function (cat) { return !seule || cat.id === seule; });
