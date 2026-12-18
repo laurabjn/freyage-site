@@ -14,11 +14,8 @@ window.FREYAGE = {
 
   // Bandeau d'annonce en haut de toutes les pages (js/haut.js), affiché jusqu'au jour « fin » inclus.
   // Pour l'enlever plus tôt : annonce: null
-  annonce: {
-    texte: "FreyAge déménage à Mérignac : je vous reçois désormais au 6 rue du Plantey. Le plasma froid et les soins du visage continuent à Bruges.",
-    lien: { texte: "Comment venir", href: "acces.html" },
-    fin: "2027-01-31"
-  },
+  // Annonce du déménagement retirée le 18/12/2026 à la demande de Laura.
+  annonce: null,
 
   contact: {
     telephone: "06 99 11 78 38",
