@@ -409,7 +409,8 @@ const ARTICLES = [
       ["3 mois avant : poser les bases", ul([
         "Adoptez une routine simple, matin et soir&nbsp;: un nettoyant doux, un soin hydratant adapté à votre peau, et une protection solaire le matin.",
         "Buvez régulièrement et soignez votre sommeil&nbsp;: ça se voit sur la peau.",
-        "<strong>Prévoyez un soin du visage par mois jusqu'au mariage.</strong> C'est la régularité qui fait la différence&nbsp;: votre peau s'habitue, gagne en éclat, et on ajuste le soin au fil des séances selon ses besoins."
+        "<strong>Prévoyez un soin du visage par mois jusqu'au mariage.</strong> C'est la régularité qui fait la différence&nbsp;: votre peau s'habitue, gagne en éclat, et on ajuste le soin au fil des séances selon ses besoins.",
+        "Si vous pensez au plasma froid, parlez-m'en dès maintenant&nbsp;: après un diagnostic, nous verrons ensemble s'il vous convient et à quel moment le programmer, pour que votre peau soit reposée le jour&nbsp;J."
       ])],
       ["1 à 2 mois avant : l'essai maquillage", ul([
         "Faites votre essai maquillage, idéalement avec votre coiffure, ou une photo de la coiffure prévue.",
@@ -431,8 +432,8 @@ const ARTICLES = [
         "Le matin&nbsp;: un visage propre et hydraté, sans fond de teint ni autobronzant, et un baume sur les lèvres. Je m'occupe du reste."
       ])]
     ],
-    cta: ["Prendre soin de votre peau avant le grand jour", "Je vous reçois à Mérignac pour votre soin du visage mensuel, l'essai et le maquillage de mariée.",
-      [["mariage.html", "Voir les formules mariée"], ["soins-visage-merignac.html", "Les soins du visage"]]]
+    cta: ["Prendre soin de votre peau avant le grand jour", "Je vous reçois à Mérignac pour votre soin du visage mensuel, l'essai et le maquillage de mariée, et à Bruges pour le plasma froid.",
+      [["mariage.html", "Voir les formules mariée"], ["soins-visage-merignac.html", "Les soins du visage"], ["plasma-froid.html", "Le plasma froid"]]]
   },
   {
     slug: "conseils-maquillage-paupieres-tombantes",

@@ -33,6 +33,7 @@ const pages = {
   "acces.html": [COORDONNEES],
   "prestations.html": [["js/prestations.js", ["categories", "carte"]]],
   "soins-visage-merignac.html": [["js/prestations.js", ["carte"], { categorie: "soins" }]],
+  "plasma-froid.html": [["js/prestations.js", ["carte"], { categorie: "plasma-froid" }]],
   "maquillage-toutes-carnations.html": [["js/prestations.js", ["carte"], { categorie: "maquillage" }]],
   "cours-maquillage-merignac.html": [["js/prestations.js", ["carte"], { categorie: "cours-ateliers" }]],
   "ongles-semi-permanent-merignac.html": [["js/prestations.js", ["carte"], { categorie: "ongles" }]]
@@ -58,7 +59,8 @@ for (const [fichier, rendus] of Object.entries(pages)) {
   const C = contexte.window.FREYAGE;
   const SITE = "https://freyage.fr/";
   const DESCRIPTIONS = {
-    merignac: "Maquillage, formule mariée, cours d'auto-maquillage, soins du visage et ongles à Mérignac, près de Bordeaux."
+    merignac: "Maquillage, formule mariée, cours d'auto-maquillage, soins du visage et ongles à Mérignac, près de Bordeaux.",
+    bruges: "Plasma froid à Bruges, près de Bordeaux."
   };
   const IMAGE = SITE + "assets/portfolio/mariee-1.jpg";
 
@@ -122,6 +124,7 @@ for (const [fichier, rendus] of Object.entries(pages)) {
   const jsonld = {
     "index.html": { "@context": "https://schema.org", "@graph": Object.keys(C.lieux).map(etablissement) },
     "soins-visage-merignac.html": Object.assign({ "@context": "https://schema.org" }, pageService("merignac", "Soins du visage", cat("soins").description, cat("soins").items), { url: SITE + "soins-visage-merignac.html" }),
+    "plasma-froid.html": Object.assign({ "@context": "https://schema.org" }, pageService("bruges", "Plasma froid", cat("plasma-froid").description, cat("plasma-froid").items), { url: SITE + "plasma-froid.html" }),
     "mariage.html": Object.assign({ "@context": "https://schema.org" }, pageService("merignac", "Maquillage de mariée", "Formule Mariée (mariée seule, 200 €) ou Formule Mariée & cortège (mariée et 4 accompagnantes, 480 €), essai et jour J compris.", mariee), { url: SITE + "mariage.html" }),
     "maquillage-toutes-carnations.html": Object.assign({ "@context": "https://schema.org" }, pageService("merignac", "Maquillage pour toutes les carnations", "Maquillage pour peaux noires, métissées, mates et asiatiques à Mérignac, près de Bordeaux : fond de teint adapté à la teinte et au sous-ton, technique adaptée à la forme des yeux.", cat("maquillage").items), { url: SITE + "maquillage-toutes-carnations.html" }),
     "cours-maquillage-merignac.html": Object.assign({ "@context": "https://schema.org" }, pageService("merignac", "Cours d'auto-maquillage", "Cours d'auto-maquillage personnalisé à Mérignac, près de Bordeaux : les gestes adaptés à votre visage, avec vos produits.", cours), { url: SITE + "cours-maquillage-merignac.html" }),
