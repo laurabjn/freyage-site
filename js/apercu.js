@@ -13,7 +13,7 @@
       ? "Dès " + Math.min.apply(null, prix) + " € · " + cat.items.length + " prestations"
       : esc(cat.note || "");
     return '<article class="apercu-cat carte-intro"><h3><a href="' + esc(cat.page || "prestations.html#" + cat.id) + '">' + esc(cat.categorie) + "</a></h3>" +
-      (cat.lieu ? '<p class="carte-lieu">À ' + esc(C.lieux[cat.lieu].ville) + "</p>" : "") +
+      (cat.lieu ? '<p class="carte-lieu">' + esc(cat.lieuTexte || "À " + C.lieux[cat.lieu].ville) + "</p>" : "") +
       "<p>" + esc(cat.description) + '</p><p class="apercu-detail">' + detail + "</p></article>";
   }).join("");
 })();

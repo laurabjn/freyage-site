@@ -432,7 +432,7 @@ const ARTICLES = [
         "Le matin&nbsp;: un visage propre et hydraté, sans fond de teint ni autobronzant, et un baume sur les lèvres. Je m'occupe du reste."
       ])]
     ],
-    cta: ["Prendre soin de votre peau avant le grand jour", "Je vous reçois à Mérignac pour votre soin du visage mensuel, l'essai et le maquillage de mariée, et à Bruges pour le plasma froid.",
+    cta: ["Prendre soin de votre peau avant le grand jour", "Je vous reçois à Mérignac pour l'essai et le maquillage de mariée, à Bruges pour le plasma froid, et à l'une ou l'autre adresse pour votre soin du visage mensuel.",
       [["mariage.html", "Voir les formules mariée"], ["soins-visage-merignac.html", "Les soins du visage"], ["plasma-froid.html", "Le plasma froid"]]]
   },
   {

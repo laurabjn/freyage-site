@@ -15,7 +15,7 @@ window.FREYAGE = {
   // Bandeau d'annonce en haut de toutes les pages (js/haut.js), affiché jusqu'au jour « fin » inclus.
   // Pour l'enlever plus tôt : annonce: null
   annonce: {
-    texte: "FreyAge déménage à Mérignac : je vous reçois désormais au 6 rue du Plantey. Le plasma froid reste à Bruges.",
+    texte: "FreyAge déménage à Mérignac : je vous reçois désormais au 6 rue du Plantey. Le plasma froid et les soins du visage continuent à Bruges.",
     lien: { texte: "Comment venir", href: "acces.html" },
     fin: "2027-01-31"
   },
@@ -35,7 +35,7 @@ window.FREYAGE = {
   // repris dans les données pour Google (sameAs). Après un ajout : node _outils/generer-html.js
   lieux: {
     merignac: { ville: "Mérignac", adresse: "6 rue du Plantey, 33700 Mérignac", prestations: "Maquillage, cours, soins du visage et ongles", annuaires: ["https://www.mariages.net/esthetique-coiffure-mariage/freyage--e443843"] },
-    bruges: { ville: "Bruges", adresse: "39 rue du Réduit, 33520 Bruges", prestations: "Plasma froid", annuaires: ["https://www.pagesjaunes.fr/pros/65621662"] }
+    bruges: { ville: "Bruges", adresse: "39 rue du Réduit, 33520 Bruges", prestations: "Plasma froid et soins du visage", annuaires: ["https://www.pagesjaunes.fr/pros/65621662"] }
   },
 
   // Carte cadeau : montant minimum, et date jusqu'à laquelle l'accueil la met en avant (bandeau et section remontée).
@@ -138,6 +138,7 @@ window.FREYAGE = {
    * noteLien : lien facultatif affiché après cette note, { texte, href }.
    * noteAvant : true met la note en avant (encadré doré, lien en bouton).
    * lieu : adresse de la catégorie, voir « lieux » plus haut.
+   * lieuTexte : texte affiché à la place de « À <ville> » sur les cartes, ex. « À Mérignac ou à Bruges ».
    * id : ancre de la catégorie sur la page Prestations. mention : précision affichée sous sa description.
    */
   prestations: [
@@ -184,13 +185,13 @@ window.FREYAGE = {
       id: "soins",
       page: "soins-visage-merignac.html",
       categorie: "Soins du visage",
-      lieu: "merignac",
+      // Rouverts le 18/12/2026 à Bruges (adresse donnée dans le formulaire) ; Mérignac bientôt disponible, le temps de l'équiper.
+      // Quand Mérignac sera prêt : supprimez la ligne « mention » et mettez lieu: "" (adresse alors précisée à la confirmation),
+      // adaptez le haut et l'accès de soins-visage-merignac.html, puis lancez node _outils/generer-html.js.
+      lieu: "bruges",
+      lieuTexte: "À Mérignac ou à Bruges",
       description: "Des soins personnalisés pour une peau sublimée.",
-      // Fermés le 17/12/2026, le temps d'équiper Mérignac. Pour rouvrir : supprimez les lignes « ouvert », « note » et « noteLien »,
-      // remettez sur soins-visage-merignac.html le texte et les boutons de rendez-vous, puis lancez node _outils/generer-html.js.
-      ouvert: false,
-      note: "Bientôt disponible. En attendant, vous pouvez offrir un soin avec une carte cadeau.",
-      noteLien: { texte: "Offrir une carte cadeau", href: "carte-cadeau.html" },
+      mention: "À Mérignac, bientôt disponible : en attendant, je vous reçois à Bruges.",
       items: [
         {
           nom: "Soin du visage personnalisé", duree: 60, prix: "65 €",
