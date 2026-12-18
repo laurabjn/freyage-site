@@ -20,7 +20,7 @@
     var hint = document.getElementById("message-hint");
     var cahe = f.objet.value === "cahe", evjf = f.objet.value === "evjf", modele = f.objet.value === "modele";
     hint.hidden = !mariage && f.objet.value !== "presson" && !cahe && !evjf && !modele;
-    hint.textContent = modele ? "(mains ou pieds, couleur souhaitée, vos disponibilités)" : evjf ? "(date souhaitée, nombre de participantes, ville du lieu de l'atelier)" : cahe ? "(produits souhaités, retrait à Mérignac)" : f.objet.value === "presson" ? "(couleurs, forme et longueur, décors, occasion, retrait à Mérignac ou envoi)" : "(options souhaitées, heure de la cérémonie, nombre de tenues pour un mariage oriental…)";
+    hint.textContent = modele ? "(mains ou pieds, couleur souhaitée, vos disponibilités)" : evjf ? "(date souhaitée, nombre de participantes, ville du lieu de l'atelier)" : cahe ? "(produits souhaités et lieu de retrait : Mérignac ou Bruges)" : f.objet.value === "presson" ? "(couleurs, forme et longueur, décors, occasion, retrait à Mérignac ou envoi)" : "(options souhaitées, heure de la cérémonie, nombre de tenues pour un mariage oriental…)";
   }
   f.objet.addEventListener("change", syncObjet);
   syncObjet();
