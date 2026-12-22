@@ -11,8 +11,10 @@
   var demande = new URLSearchParams(window.location.search).get("objet");
   if (OBJETS[demande]) f.objet.value = demande;
   // Set prêt à porter choisi sur press-on.html, ex. contact.html?objet=presson&set=Nude%20et%20or
+  // Sets disponibles seulement dans certaines tailles (Nude et or : papillons M et L en attente, 22/12/2026)
+  var TAILLES = { "Nude et or": "XS ou S" };
   var set = (new URLSearchParams(window.location.search).get("set") || "").slice(0, 60);
-  if (demande === "presson" && set && !f.message.value) f.message.value = "Set prêt à porter : " + set + "\nMa taille (XS, S, M ou L) : \nRetrait à Mérignac ou envoi en lettre suivie : ";
+  if (demande === "presson" && set && !f.message.value) f.message.value = "Set prêt à porter : " + set + "\nMa taille (" + (TAILLES[set] || "XS, S, M ou L") + ") : \nRetrait à Mérignac ou envoi en lettre suivie : ";
 
   function syncObjet() {
     var mariage = f.objet.value === "mariee";
