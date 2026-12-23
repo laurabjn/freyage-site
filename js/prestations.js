@@ -17,10 +17,25 @@
   var carte = document.getElementById("carte");
   var seule = carte.dataset.categorie;
   var categories = C.prestations.filter(function (cat) { return !seule || cat.id === seule; });
-  var menu = document.getElementById("categories");
-  if (menu) menu.innerHTML = categories.map(function (cat) {
-    return '<a class="filtre" href="#' + esc(cat.id) + '">' + esc(cat.categorie) + "</a>";
-  }).join("");
+  // Page Prestations (toutes les catégories) : chaque catégorie est repliée sur une ligne
+  // (nom, lieu, prix de départ) et s'ouvre quand on la touche ; les descriptions des prestations
+  // sont repliées derrière « Détails ». Les pages dédiées gardent leur carte ouverte.
+  var replie = !seule;
+
+  // Description d'une prestation : sous le nom, ou derrière « Détails » sur la page Prestations
+  // (les suppléments gardent leur description courte, toujours visible).
+  function detail(texte) {
+    return replie ? '<details class="carte-det"><summary>Détails</summary><p>' + esc(texte) + "</p></details>" : "<small>" + esc(texte) + "</small>";
+  }
+
+  // « dès 55 € » : le plus petit prix de la catégorie (suppléments exclus).
+  function prixDepart(cat) {
+    var n = cat.items.map(function (it) { var m = String(it.prix).match(/\d+/); return m ? +m[0] : null; })
+      .filter(function (x) { return x !== null; });
+    if (n.length) return "dès " + Math.min.apply(null, n) + " €";
+    var m = String(cat.note || "").match(/\d+/);
+    return m ? "sur mesure, dès " + m[0] + " €" : "";
+  }
 
   // Suppléments de la catégorie (ongles), à ajouter dans le formulaire de demande.
   function supplements(cat) {
@@ -38,10 +53,33 @@
       var o = !it.lien && window.FreyOffres ? FreyOffres.pour(it.nom, cat.id, []) : null;
       var reduit = o ? FreyOffres.prixReduit(it.prix, o.remise) : null;
       var prix = o ? (reduit !== null ? "<s>" + esc(it.prix) + "</s> " + reduit + " €" : esc(it.prix)) + '<small class="offre-badge" title="' + esc(o.nom + " : " + FreyOffres.condition(o)) + '">−' + o.remise + " % · " + esc(o.nom) + "</small>" : esc(it.prix);
-      return "<li><a " + attrs + '><span class="carte-nom">' + esc(it.nom.replace(cat.categorie + " : ", "")) + (it.description ? "<small>" + esc(it.description) + "</small>" : "") + '</span><span class="carte-duree">' + fmtDuree(it.duree) + '</span><span class="carte-prix">' + prix + "</span></a></li>";
+      // Sur la page Prestations, « Détails » se place sous la ligne : un lien ne peut pas contenir de bouton.
+      return "<li><a " + attrs + '><span class="carte-nom">' + esc(it.nom.replace(cat.categorie + " : ", "")) + (it.description && !replie ? detail(it.description) : "") + '</span><span class="carte-duree">' + fmtDuree(it.duree) + '</span><span class="carte-prix">' + prix + "</span></a>" + (it.description && replie ? detail(it.description) : "") + "</li>";
     }).join("") + "</ul>" + supplements(cat) : '<p class="carte-note' + (cat.noteAvant ? " carte-note-avant" : "") + '">' + esc(cat.note || "") + (cat.noteLien ? ' <a ' + (cat.noteAvant ? 'class="btn btn-small" ' : "") + 'href="' + esc(cat.noteLien.href) + '">' + esc(cat.noteLien.texte) + "</a>" : "") + "</p>";
+    var lieu = cat.lieu ? cat.lieuTexte || "À " + C.lieux[cat.lieu].ville : "";
+    var mention = cat.mention ? '<p class="carte-mention">' + esc(cat.mention) + "</p>" : "";
+    if (replie) {
+      var resume = [lieu, prixDepart(cat)].filter(Boolean).join(" · ");
+      resume = resume.charAt(0).toUpperCase() + resume.slice(1);
+      return '<details class="carte-cat carte-pli" id="' + esc(cat.id) + '"><summary class="carte-tete"><h2 class="carte-titre">' + esc(cat.categorie) + "</h2>" +
+        (resume ? '<span class="carte-resume">' + esc(resume) + "</span>" : "") + "</summary>" +
+        '<div class="carte-corps"><div class="carte-intro"><p class="carte-desc">' + esc(cat.description) + "</p>" + mention +
+        (cat.page ? '<p class="carte-plus"><a href="' + esc(cat.page) + '">En savoir plus</a></p>' : "") + "</div>" +
+        '<div class="carte-listes">' + liste + "</div></div></details>";
+    }
     return '<article class="carte-cat" id="' + esc(cat.id) + '"><div class="carte-intro"><h2 class="carte-titre">' + esc(cat.categorie) + "</h2>" +
-      (cat.lieu ? '<p class="carte-lieu"><a href="acces.html">' + esc(cat.lieuTexte || "À " + C.lieux[cat.lieu].ville) + "</a></p>" : "") +
-      "<p>" + esc(cat.description) + "</p>" + (cat.mention ? '<p class="carte-mention">' + esc(cat.mention) + "</p>" : "") + (cat.page && !seule ? '<p class="carte-plus"><a href="' + esc(cat.page) + '">En savoir plus</a></p>' : "") + "</div>" + liste + "</article>";
+      (lieu ? '<p class="carte-lieu"><a href="acces.html">' + esc(lieu) + "</a></p>" : "") +
+      "<p>" + esc(cat.description) + "</p>" + mention + "</div>" + liste + "</article>";
   }).join("");
+
+  // Lien vers une catégorie (ex. prestations.html#ongles) : elle s'ouvre.
+  // (Rien à faire quand _outils/generer-html.js écrit la carte dans le HTML.)
+  if (replie && window.addEventListener) {
+    var ouvrir = function () {
+      var cible = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (cible && cible.tagName === "DETAILS") cible.open = true;
+    };
+    ouvrir();
+    window.addEventListener("hashchange", ouvrir);
+  }
 })();

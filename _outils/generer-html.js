@@ -31,7 +31,7 @@ const pages = {
   "index.html": [COORDONNEES, ["js/apercu.js", ["apercu"]]],
   "contact.html": [COORDONNEES],
   "acces.html": [COORDONNEES],
-  "prestations.html": [["js/prestations.js", ["categories", "carte"]]],
+  "prestations.html": [["js/prestations.js", ["carte"]]],
   "soins-visage-merignac.html": [["js/prestations.js", ["carte"], { categorie: "soins" }]],
   "plasma-froid.html": [["js/prestations.js", ["carte"], { categorie: "plasma-froid" }]],
   "maquillage-toutes-carnations.html": [["js/prestations.js", ["carte"], { categorie: "maquillage" }]],
