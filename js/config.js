@@ -252,13 +252,7 @@ window.FREYAGE = {
       categorie: "Ongles",
       lieu: "merignac",
       description: "Des mains soignées, jusqu'au bout des ongles.",
-      // ouvert: false garde « Bientôt disponible » ; la carte ci-dessous est prête, visible en aperçu avec ?apercu=ongles.
-      // Pour ouvrir : supprimez la ligne « ouvert: false », puis lancez node _outils/generer-html.js.
-      ouvert: false,
-      note: "Bientôt disponible. En attendant, je cherche des modèles pour m'entraîner : vernis semi-permanent à 10 €, mains ou pieds.",
-      // Modèles à 10 € : à retirer à l'ouverture des ongles (supprimer noteLien et remettre la note d'origine).
-      noteLien: { texte: "Devenir modèle", href: "contact.html?objet=modele" },
-      noteAvant: true,
+      // Ouvert le 23/12/2026 (fin de la recherche de modèles à 10 €). « ouvert: false » cacherait de nouveau la carte.
       items: [
         { nom: "Mains : manucure + vernis classique", duree: 40, prix: "35 €" },
         { nom: "Mains : vernis semi-permanent", duree: 45, prix: "45 €" },
