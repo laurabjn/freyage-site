@@ -18,6 +18,71 @@ const fig = (i, premiere) => `<figure class="article-photo${i.portrait ? " portr
 
 const ARTICLES = [
   {
+    // Calendrier éditorial : prévu le 16/02/2027, écrit le 23/12/2026. Illustration dessinée (pas de photo de pose de mariée pour l'instant).
+    slug: "conseils-ongles-mariee",
+    date: "2026-12-23",
+    titre: "Ongles de mariée : couleur, forme et bon moment pour la pose",
+    title: "Ongles de mariée : french, babyboomer ou press-on ? | FreyAge",
+    description: "French ou babyboomer, forme, longueur, date de la pose, press-on : mes conseils pour des ongles de mariée impeccables le jour J et jusqu'au voyage de noces.",
+    resume: "French ou babyboomer, forme, longueur et bon moment pour la pose : des ongles impeccables le jour J et pendant le voyage de noces.",
+    image: { src: "assets/conseils/ongles-mariee.jpg", w: 1200, h: 800, alt: "Illustration de deux manucures de mariée sur ongles courts : à gauche une french au bout blanc net, à droite un babyboomer en dégradé du rose au blanc", legende: "French ou babyboomer&nbsp;: les deux finitions de l'option Ongles de la mariée." },
+    intro: "Le jour du mariage, vos mains sont partout sur les photos&nbsp;: l'échange des alliances, le bouquet, la bague en gros plan. Pas besoin d'en faire trop&nbsp;: des ongles nets, dans une teinte qui va avec votre robe, et c'est parfait. Voici comment je conseille les futures mariées pour choisir la finition, la forme et le bon moment pour la pose.",
+    sections: [
+      ["French ou babyboomer : les deux classiques", `<p>Ce sont les deux finitions que je propose avec l'option Ongles de la mariée.</p>
+        ${ul([
+          "<strong>La french</strong>&nbsp;: une base rosée, naturelle, et un bout blanc bien net. Elle est intemporelle, et elle ressort très bien sur les photos.",
+          "<strong>Le babyboomer</strong>&nbsp;: un dégradé tout doux du rose au blanc, sans ligne marquée. Plus moderne, il va très bien aux ongles courts."
+        ])}
+        <p>Vous hésitez&nbsp;? La french pour un style classique et soigné, le babyboomer pour un effet plus naturel et plus doux.</p>`],
+      ["Accorder ses ongles à sa robe", `${ul([
+          "<strong>Une robe blanc pur</strong>&nbsp;: un blanc franc, pour le bout de la french ou le haut du dégradé.",
+          "<strong>Une robe ivoire ou champagne</strong>&nbsp;: un blanc plus doux, légèrement crème. À côté d'un blanc trop vif, l'ivoire peut paraître jauni.",
+          "<strong>Des détails dorés ou des perles</strong> sur la robe ou dans les cheveux&nbsp;: une touche d'or ou de nacre sur l'annulaire fait le lien. C'est du <a href=\"ongles-semi-permanent-merignac.html\">nail art</a>, en supplément."
+        ])}
+        <p>Apportez une photo de votre robe, ou un petit morceau de tissu si vous en avez un&nbsp;: on choisit la teinte ensemble.</p>`],
+      ["Quelle forme et quelle longueur&nbsp;?", `<p>Le semi-permanent se pose sur vos ongles naturels&nbsp;: la longueur, c'est la vôtre. Et c'est très bien comme ça. Des ongles courts ou moyens, bien limés, font des mains soignées, et vous restez à l'aise toute la journée pour enfiler l'alliance, tenir le bouquet ou fermer les boutons de la robe.</p>
+        ${ul([
+          "<strong>Arrondie</strong>&nbsp;: la plus naturelle, idéale sur ongles courts.",
+          "<strong>Amande</strong>&nbsp;: elle allonge les doigts, si vos ongles ont un peu de longueur.",
+          "<strong>Carrée aux coins arrondis</strong>&nbsp;: nette et graphique, très jolie avec une french."
+        ])}
+        <p>Laissez pousser vos ongles quelques semaines avant&nbsp;: je leur donne leur forme le jour de la pose.</p>`],
+      ["Quand faire la pose&nbsp;?", `<p>Le semi-permanent se pose quelques jours avant le mariage, à Mérignac. Pas trop tôt, parce que l'ongle pousse et laisse un espace à la base. Pas la veille non plus&nbsp;: vous aurez mille choses à faire, et il vaut mieux garder une marge.</p>
+        <p>Il tient en général 2 à 3&nbsp;semaines&nbsp;: vos ongles sont impeccables le jour&nbsp;J, et encore pendant le voyage de noces.</p>
+        ${ul([
+          "Réservez la pose en même temps que votre essai maquillage, pour avoir le créneau qui vous arrange.",
+          "Vous avez du gel ou du semi-permanent posé ailleurs&nbsp;? Dites-le-moi en réservant, pour que je prévoie le temps de la dépose."
+        ])}`],
+      ["Préparer ses mains", ul([
+        "Dans les semaines qui précèdent, une crème pour les mains chaque soir, et un peu d'huile sur les cuticules.",
+        "Ne coupez pas vos cuticules vous-même&nbsp;: je les repousse en douceur pendant la pose.",
+        "Mettez des gants pour le ménage et la vaisselle.",
+        "Le matin du mariage, un peu de crème pour les mains, bien essuyée sur les ongles&nbsp;: vos mains sont prêtes pour la photo de la bague."
+      ])],
+      ["Envie d'ongles longs ou très décorés : les press-on", `<p>Vous rêvez d'ongles longs, de perles ou de dentelle pour un seul jour&nbsp;? Les press-on sont faits pour ça. Je les crée à la main, à vos mesures et assortis à votre robe, et vous les posez vous-même le matin du mariage. Après la fête, ils s'enlèvent en douceur, et se reposent pour une autre occasion.</p>
+        ${fig({ src: "assets/portfolio/presson-set-signature-1.jpg", w: 900, h: 1200, alt: "Press-on Nude signature faits main sur leur carte, ballerine de longueur moyenne, deux taupes avec french fine blanche, filet doré et bille dorée", legende: "Nude signature&nbsp;: une french fine et un filet doré.", portrait: true })}
+        ${ul([
+          "Commandez-les au moins 3&nbsp;semaines avant le mariage&nbsp;: le temps de recevoir le kit de mesure, puis 5 à 10&nbsp;jours de fabrication.",
+          "Dès que vous les recevez, posez-les à blanc, sans adhésif, pour vérifier la taille de chaque ongle.",
+          "Le matin du mariage, posez-les une fois douchée, et évitez l'eau chaude pendant l'heure qui suit."
+        ])}
+        <p>Tout le pas à pas est dans mon article <a href="conseils-poser-press-on.html">Press-on&nbsp;: comment les poser, les faire tenir et les retirer</a>. Et si le temps manque pour le sur-mesure, le set <a href="press-on.html#sets-prets">Nude signature</a>, prêt à porter, part sous 3&nbsp;jours ouvrés.</p>`],
+      ["Et les pieds&nbsp;?", `<p>Sandales ouvertes, ou pieds nus sur la plage du voyage de noces&nbsp;? Pensez aussi à vos pieds. Le <a href="ongles-semi-permanent-merignac.html">semi-permanent des pieds</a> peut se poser le même jour que les mains, dans la même teinte, ou dans un rose ou un rouge plus franc.</p>`],
+      ["Vos questions", `<h3>Combien coûtent les ongles de la mariée&nbsp;?</h3>
+        <p>Avec une <a href="mariage.html">formule maquillage mariée</a>, l'option Ongles de la mariée coûte 50&nbsp;€&nbsp;: le semi-permanent des mains, french ou babyboomer au choix.</p>
+        <h3>Puis-je réserver seulement les ongles&nbsp;?</h3>
+        <p>Oui&nbsp;: une pose de semi-permanent des mains à 45&nbsp;€, avec une french (+10&nbsp;€) ou un babyboomer (+15&nbsp;€).</p>
+        <h3>Une french sur des ongles courts, c'est joli&nbsp;?</h3>
+        <p>Oui. Sur ongles courts, je fais une french fine. Le babyboomer est encore plus doux, et il ne marque pas la longueur.</p>
+        <h3>Et pour ma mère ou mes témoins&nbsp;?</h3>
+        <p>Elles peuvent réserver leur pose de semi-permanent à Mérignac, ou choisir des press-on. Vous pouvez aussi leur offrir une <a href="carte-cadeau.html">carte cadeau</a>.</p>
+        <h3>Comment l'enlever après le voyage de noces&nbsp;?</h3>
+        <p>Surtout, ne l'arrachez pas&nbsp;: vous abîmeriez vos ongles. Je le retire en douceur, avec une dépose suivie d'une manucure ou d'une nouvelle pose.</p>`]
+    ],
+    cta: ["Des ongles assortis à votre robe&nbsp;?", "Ajoutez l'option Ongles de la mariée à votre formule maquillage&nbsp;: le semi-permanent des mains, french ou babyboomer, posé à Mérignac quelques jours avant le mariage, pour 50&nbsp;€.",
+      [["mariage.html", "Voir les formules mariée"], ["ongles-semi-permanent-merignac.html", "Les ongles à Mérignac"], ["press-on.html", "Les press-on sur mesure"]]]
+  },
+  {
     // Photos de Laura et de sa sœur, avec son accord (23/12/2026). On ne cite pas le lien de parenté dans le texte.
     slug: "conseils-maquillage-elfe-fee",
     date: "2026-12-23",
