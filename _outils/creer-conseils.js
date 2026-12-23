@@ -25,7 +25,7 @@ const ARTICLES = [
     title: "Ongles de mariée : french, babyboomer ou press-on ? | FreyAge",
     description: "French ou babyboomer, forme, longueur, date de la pose, press-on : mes conseils pour des ongles de mariée impeccables le jour J et jusqu'au voyage de noces.",
     resume: "French ou babyboomer, forme, longueur et bon moment pour la pose : des ongles impeccables le jour J et pendant le voyage de noces.",
-    image: { src: "assets/conseils/ongles-mariee.jpg", w: 1200, h: 800, alt: "Illustration de deux manucures de mariée sur ongles courts : à gauche une french au bout blanc net, à droite un babyboomer en dégradé du rose au blanc", legende: "French ou babyboomer&nbsp;: les deux finitions de l'option Ongles de la mariée." },
+    image: { src: "assets/conseils/ongles-mariee.jpg", w: 1200, h: 800, alt: "Illustration d'ongles de mariée : à gauche cinq ongles en french au bout blanc net, à droite cinq ongles en babyboomer, en dégradé du rose au blanc", legende: "French ou babyboomer&nbsp;: les deux finitions de l'option Ongles de la mariée." },
     intro: "Le jour du mariage, vos mains sont partout sur les photos&nbsp;: l'échange des alliances, le bouquet, la bague en gros plan. Pas besoin d'en faire trop&nbsp;: des ongles nets, dans une teinte qui va avec votre robe, et c'est parfait. Voici comment je conseille les futures mariées pour choisir la finition, la forme et le bon moment pour la pose.",
     sections: [
       ["French ou babyboomer : les deux classiques", `<p>Ce sont les deux finitions que je propose avec l'option Ongles de la mariée.</p>
