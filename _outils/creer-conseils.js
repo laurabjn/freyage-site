@@ -18,6 +18,62 @@ const fig = (i, premiere) => `<figure class="article-photo${i.portrait ? " portr
 
 const ARTICLES = [
   {
+    // Photos de Laura et de sa sœur, avec son accord (23/12/2026). On ne cite pas le lien de parenté dans le texte.
+    slug: "conseils-maquillage-elfe-fee",
+    date: "2026-12-23",
+    titre: "Maquillage d'elfe ou de fée : du croquis au jour J",
+    title: "Maquillage d'elfe ou de fée : idées et conseils | FreyAge",
+    description: "Couleurs, croquis, essais, oreilles pointues et perles dorées : comment préparer un maquillage d'elfe ou de fée pour un cosplay, un carnaval ou une soirée.",
+    resume: "Couleurs, croquis, essais, oreilles pointues et perles dorées : préparer son maquillage d'elfe ou de fée, étape par étape.",
+    image: { src: "assets/conseils/elfes-duo.jpg", w: 1200, h: 800, alt: "Deux elfes en robes de tulle rose, couronnes de fleurs et oreilles pointues, devant un décor de jardin", legende: "Le jour J : deux elfes en rose et vert, assorties à leurs robes." },
+    intro: "Une elfe ou une fée, c'est le cosplay idéal pour oser la couleur&nbsp;: pas besoin de copier un personnage, on invente le sien. Pour ce duo d'elfes, je suis partie d'un croquis, j'ai fait plusieurs essais, puis j'ai gardé ce qui marchait le mieux pour le jour J. Voici comment je m'y prends, pour un cosplay, un carnaval ou une soirée costumée.",
+    sections: [
+      ["Elfe ou fée : choisir son ambiance", `${ul([
+          "<strong>Une elfe des bois</strong>&nbsp;: des verts mousse, des dorés et des bruns doux, un teint lumineux, et de fins motifs dorés sur le front ou les pommettes.",
+          "<strong>Une fée des fleurs</strong>&nbsp;: des roses poudrés, du pêche et du blanc irisé, des joues bien roses et quelques petites perles.",
+          "<strong>Une elfe d'hiver</strong>&nbsp;: de l'argent, du lilas et du bleu glacé, avec beaucoup de lumière."
+        ])}
+        <p>Le plus simple, c'est de partir de la tenue&nbsp;: reprenez une ou deux couleurs de la robe ou des fleurs, et le visage s'accorde tout de suite au costume. Ici, les robes étaient roses, brodées de fleurs vertes&nbsp;: le maquillage est rose et vert.</p>`],
+      ["Commencer sur papier", `<p>Sur une planche visage, qu'on appelle aussi «&nbsp;face chart&nbsp;», on essaie les couleurs et les motifs sans se démaquiller dix fois. Sur celle-ci&nbsp;: un fard vert mousse étiré en pointe, un trait d'eye-liner, des motifs dorés sur le front, le nez et les joues, et une bouche corail.</p>
+        ${fig({ src: "assets/conseils/elfes-croquis.jpg", w: 660, h: 880, alt: "Croquis de maquillage d'elfe sur une planche visage : fard vert mousse étiré, motifs dorés sur le front et les joues, lèvres corail", legende: "Le croquis : il donne une direction, pas une règle.", portrait: true })}
+        <p>Le croquis n'a pas besoin d'être suivi à la lettre. Il sert à choisir l'ambiance, puis on adapte au vrai visage.</p>`],
+      ["Faire un essai, puis un autre", `<p>Un fard qui est joli sur papier peut changer complètement sur la peau. Alors j'essaie, je prends des photos, et je recommence.</p>
+        ${fig({ src: "assets/conseils/elfes-essais.jpg", w: 1200, h: 800, alt: "Deux essais de maquillage d'elfe : paupières vert mousse et dorées, yeux fermés, puis paupières roses et vert tendre avec des demi-perles dorées", legende: "Deux essais : vert mousse et doré, puis rose et vert tendre avec des demi-perles." })}
+        ${ul([
+          "Faites l'essai avec la tenue, ou au moins sa couleur près du visage.",
+          "Prenez-vous en photo à la lumière du jour, puis au flash&nbsp;: c'est là qu'on voit si les couleurs ressortent.",
+          "Gardez les photos de vos essais. Le jour J, elles vous servent de modèle."
+        ])}`],
+      ["Les oreilles pointues", `<p>Choisissez-les le plus proches possible de votre carnation. Une touche du même blush que vos joues sur la pointe, et elles ont l'air de faire partie de vous. Placez les cheveux, la perruque ou la couronne de fleurs par-dessus la jonction&nbsp;: on ne voit plus où elles commencent.</p>`],
+      ["Perles, strass et motifs dorés", `<p>Quelques demi-perles ou strass au coin de l'œil ou sur les tempes, et l'effet féerique est là. Pour les motifs, un eye-liner doré ou un fard doré humidifié, posé au pinceau fin.</p>
+        <p>Collez les perles avec une colle faite pour la peau, comme une colle à faux cils, jamais avec une colle de loisirs créatifs. Si c'est la première fois, essayez-la d'abord sur une toute petite zone. Et si ça pique ou si ça chauffe, on enlève.</p>`],
+      ["Le teint et les lèvres : tout en lumière", ul([
+        "Un teint léger et lumineux, à votre teinte.",
+        "De l'enlumineur en haut des pommettes et sur l'arête du nez.",
+        "Un blush rose posé haut sur les joues, presque jusqu'aux tempes.",
+        "Des lèvres rosées ou corail, sans contour marqué."
+      ])],
+      ["Le jour J", `<ol>
+          <li>Tout ce qui passe par la tête, avant le maquillage.</li>
+          <li>Le maquillage, en reprenant les photos de votre essai.</li>
+          <li>Les perles et les strass, une fois les fards posés.</li>
+          <li>Les oreilles, puis la perruque ou la couronne de fleurs.</li>
+        </ol>
+        <p>Pour que tout reste en place pendant des heures, voici <a href="conseils-maquillage-cosplay-convention.html">comment faire tenir son maquillage toute une journée de convention</a>.</p>`],
+      ["Jusqu'au bout des ongles", `<p>Sur les photos, les mains se voient aussi, autour d'un bouquet ou d'une baguette. Je crée des <a href="press-on.html#cosplay">press-on cosplay</a> assortis à votre tenue, à poser vous-même le matin. Commandez-les au moins 3&nbsp;semaines avant.</p>`],
+      ["Vos questions", `<h3>Combien de temps faut-il pour un maquillage d'elfe&nbsp;?</h3>
+        <p>Comptez environ 1&nbsp;h&nbsp;30 avec les perles et les motifs dorés.</p>
+        <h3>Faut-il une perruque&nbsp;?</h3>
+        <p>Non. Vos cheveux, une couronne de fleurs et des oreilles pointues suffisent.</p>
+        <h3>Je veux un maquillage de fée simple, c'est possible&nbsp;?</h3>
+        <p>Oui&nbsp;: un fard rose irisé, un blush rose posé haut et quelques strass au coin de l'œil. C'est déjà très féerique.</p>
+        <h3>C'est pour le carnaval, quand réserver&nbsp;?</h3>
+        <p>Mardi gras tombe le 9&nbsp;février 2027. Pensez à réserver quelques semaines avant, surtout pour un samedi.</p>`]
+    ],
+    cta: ["Elfe, fée ou créature des bois&nbsp;?", "Je vous maquille à Mérignac, près de Bordeaux, pour votre cosplay, votre carnaval ou votre soirée costumée&nbsp;: 95&nbsp;€, environ 1&nbsp;h&nbsp;30. Envoyez-moi une photo de votre tenue.",
+      [["index.html?prestation=Maquillage%20cosplay#rdv", "Réserver un maquillage cosplay"], ["conseils-maquillage-cosplay-bordeaux.html", "Tous mes conseils de maquillage cosplay"], ["portfolio.html", "Voir mes réalisations"]]]
+  },
+  {
     slug: "conseils-poser-press-on",
     date: "2026-12-15",
     titre: "Press-on : comment les poser, les faire tenir et les retirer",
@@ -108,7 +164,7 @@ const ARTICLES = [
       ["Naturel, animé ou fantastique : trouver le bon style", `${ul([
           "<strong>Naturel</strong>&nbsp;: le personnage a un visage humain, comme dans un film ou une série. On unifie le teint, on redessine les sourcils, et c'est déjà lui.",
           "<strong>Animé</strong>&nbsp;: les yeux prennent toute la place. On agrandit le regard, et on garde le nez et la bouche discrets.",
-          "<strong>Fantastique</strong>&nbsp;: elfe, fée ou créature. On ose la couleur, les reflets irisés et les accessoires, comme des oreilles pointues."
+          "<strong>Fantastique</strong>&nbsp;: elfe, fée ou créature. On ose la couleur, les reflets irisés et les accessoires, comme des oreilles pointues. Tout est expliqué dans <a href=\"conseils-maquillage-elfe-fee.html\">mon article sur le maquillage d'elfe ou de fée</a>."
         ])}
         ${fig({ src: "assets/portfolio/artistique-2.jpg", w: 900, h: 1200, alt: "Maquillage de fée : paupières roses et blanches irisées, lèvres rosées, oreilles d'elfe et couronne de fleurs", legende: "Une fée aux paupières roses et blanches irisées.", portrait: true })}`],
       ["Accorder le maquillage à la perruque", `<p>Une perruque rose, argentée ou très noire change les couleurs de votre visage. Essayez-la avant de choisir vos teintes.</p>
