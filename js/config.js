@@ -43,24 +43,25 @@ window.FREYAGE = {
   // Thèmes de saison : décorations du site entre ces dates (incluses).
   themes: [
     { id: "noel", debut: "2026-11-01", fin: "2026-12-26" },
+    { id: "nouvel-an", debut: "2026-12-27", fin: "2027-01-03" },
     { id: "saint-valentin", debut: "2027-02-01", fin: "2027-02-14" },
     { id: "fete-des-meres", debut: "2027-05-10", fin: "2027-05-30" },
     { id: "halloween", debut: "2027-10-15", fin: "2027-10-31" }
   ],
   // Saisons : une semaine au changement de saison, si aucun thème de fête n'est en cours.
-  // Dates « mois-jour », valables chaque année. L'hiver est décalé après Noël.
+  // Dates « mois-jour », valables chaque année. L'hiver est décalé après le Nouvel An.
   saisons: [
     { id: "printemps", debut: "03-20", fin: "03-26" },
     { id: "ete", debut: "06-21", fin: "06-27" },
     { id: "automne", debut: "09-23", fin: "09-29" },
-    { id: "hiver", debut: "12-27", fin: "01-02" }
+    { id: "hiver", debut: "01-04", fin: "01-10" }
   ],
 
   // Offres temporaires : une seule réduction par rendez-vous (pas de cumul avec la fidélité ni le parrainage).
   // « rdv » : pour un rendez-vous entre ces dates. « demande » : pour une demande envoyée entre ces dates,
   // rendez-vous jusqu'à « rdvFin ». Prix arrondis à l'euro inférieur. Pour arrêter une offre : retirer sa ligne.
   offres: {
-    titre: "Offres de Noël",
+    titre: "Offres de fin d'année",
     affichage: { debut: "2026-12-01", fin: "2026-12-31" },
     liste: [
       { nom: "Maquillage de fêtes", remise: 15, prestations: ["Maquillage soir", "Maquillage sophistiqué"], rdv: { debut: "2026-12-15", fin: "2026-12-31" } },

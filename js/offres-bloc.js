@@ -35,7 +35,8 @@
 
   // Remplit opt.avent (cases) et opt.grille (cartes). opt.rdv : lien du formulaire (« #rdv » sur l'accueil,
   // « index.html#rdv » ailleurs) ; opt.calendrier : lien vers la page du calendrier (facultatif) ;
-  // opt.sansCarteCadeau : pas de carte « Cartes cadeaux » (l'accueil en parle déjà dans sa section Carte cadeau).
+  // opt.sansCarteCadeau : pas de carte « Cartes cadeaux » (l'accueil en parle déjà dans sa section Carte cadeau) ;
+  // opt.sansAventTermine : le calendrier de l'Avent disparaît une fois terminé.
   // Renvoie true si des offres sont affichées aujourd'hui.
   function bloc(opt) {
     var jour = FreyOffres.aujourdhui();
@@ -76,7 +77,7 @@
         '<p class="offre-condition">' + esc(o.carteCadeau ? "Jusqu'au " + jourMois(o.demande.fin) + ", la carte garde toute sa valeur" : FreyOffres.condition(o).replace(/^./, function (c) { return c.toUpperCase(); })) + ".</p>" + lien(o) + "</article>";
     };
     // Calendrier de l'Avent : semaines passées, semaine en cours dévoilée, semaines à venir en surprise.
-    var s = semaines();
+    var s = opt.sansAventTermine && aventTermine(jour) ? [] : semaines();
     var enCours = semaineAvent(jour);
     if (opt.avent) opt.avent.innerHTML = s.length ? '<p class="avent-titre">Calendrier de l\'Avent : une offre différente chaque semaine</p><ol class="avent-cases">' + s.map(function (o) {
       var etat = o === enCours ? "avent-ouverte" : o.demande.fin < jour ? "avent-passee" : "avent-fermee";

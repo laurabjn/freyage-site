@@ -13,7 +13,7 @@
     return s.debut <= s.fin ? s.debut <= md && md <= s.fin : md >= s.debut || md <= s.fin;
   })[0];
 
-  // Aperçu : ajouter ?theme=noel (ou saint-valentin, fete-des-meres, halloween, printemps, ete, automne, hiver) à l'adresse.
+  // Aperçu : ajouter ?theme=noel (ou nouvel-an, saint-valentin, fete-des-meres, halloween, printemps, ete, automne, hiver) à l'adresse.
   // Le choix est gardé pendant la visite ; ?theme=aucun revient à la normale.
   var apercu = (location.search.match(/[?&]theme=([a-z-]+)/) || [])[1];
   try {
@@ -34,11 +34,17 @@
     lune: '<path d="M13 1A9.5 9.5 0 1 0 19 15 7.5 7.5 0 1 1 13 1Z"/>',
     feuille: '<path d="M10 0C17 5 18 13 10.6 18.5V20H9.4V18.5C2 13 3 5 10 0Z"/>',
     soleil: '<circle cx="10" cy="10" r="4.6"/><g><rect x="9.1" y="0" width="1.8" height="3.6" rx=".9"/><rect x="9.1" y="16.4" width="1.8" height="3.6" rx=".9"/><rect x="0" y="9.1" width="3.6" height="1.8" rx=".9"/><rect x="16.4" y="9.1" width="3.6" height="1.8" rx=".9"/></g><g transform="rotate(45 10 10)"><rect x="9.1" y="0" width="1.8" height="3.6" rx=".9"/><rect x="9.1" y="16.4" width="1.8" height="3.6" rx=".9"/><rect x="0" y="9.1" width="3.6" height="1.8" rx=".9"/><rect x="16.4" y="9.1" width="3.6" height="1.8" rx=".9"/></g>',
+    feu: '<circle cx="10" cy="10" r="1.7"/><g><rect x="9.35" y="2.4" width="1.3" height="4.6" rx=".65"/><rect x="9.35" y="13" width="1.3" height="4.6" rx=".65"/><rect x="2.4" y="9.35" width="4.6" height="1.3" rx=".65"/><rect x="13" y="9.35" width="4.6" height="1.3" rx=".65"/></g><g transform="rotate(45 10 10)"><rect x="9.4" y="4.2" width="1.2" height="2.8" rx=".6"/><rect x="9.4" y="13" width="1.2" height="2.8" rx=".6"/><rect x="4.2" y="9.4" width="2.8" height="1.2" rx=".6"/><rect x="13" y="9.4" width="2.8" height="1.2" rx=".6"/><circle cx="10" cy="1.9" r="1.1"/><circle cx="10" cy="18.1" r="1.1"/><circle cx="1.9" cy="10" r="1.1"/><circle cx="18.1" cy="10" r="1.1"/></g>',
+    confetti: '<rect x="6.5" y="2" width="7" height="16" rx="1"/>',
+    losange: '<path d="M10 0 15.5 10 10 20 4.5 10Z"/>',
+    serpentin: '<path d="M6 1.5c5.5 1.8 5.5 6.2 0 8.5s-5.5 6.7 0 8.5l1.4-1.6c-3.2-1.3-3.2-4.1 1-5.6 6.8-2.6 6.8-8.4 0-11.4z"/>',
     cristal: '<rect x="9.1" y="0" width="1.8" height="20" rx=".9"/><rect x="9.1" y="0" width="1.8" height="20" rx=".9" transform="rotate(60 10 10)"/><rect x="9.1" y="0" width="1.8" height="20" rx=".9" transform="rotate(120 10 10)"/><circle cx="10" cy="10" r="2.4"/>'
   };
   // Symbole fixe, et élément qui tombe (ou monte) en haut de l'accueil.
   var REGLAGES = {
     noel: { symbole: "etoile", chute: "flocon", sens: "chute" },
+    // Confettis de plusieurs formes, et petits feux d'artifice qui scintillent sur les fonds foncés.
+    "nouvel-an": { symbole: "feu", chute: ["confetti", "etoile", "losange", "serpentin"], sens: "chute", nuit: "feu", taille: 1.6, guirlande: false },
     "saint-valentin": { symbole: "coeur", chute: "coeur", sens: "monte" },
     "fete-des-meres": { symbole: "fleur", chute: "petale", sens: "chute" },
     printemps: { symbole: "fleur", chute: "petale", sens: "chute", guirlande: false },
@@ -88,7 +94,8 @@
   var hero = document.querySelector(".hero");
   if (hero) {
     hero.insertBefore(calque(r.sens, CHUTE.map(function (p, i) {
-      return svg(r.chute, Math.round(p[1] * (r.taille || 1)), "left:" + p[0] + "%;animation-duration:" + p[2] + "s;animation-delay:" + p[3] + "s;--x:" + (i % 2 ? 40 : -40) + "px");
+      var forme = Array.isArray(r.chute) ? r.chute[i % r.chute.length] : r.chute;
+      return svg(forme, Math.round(p[1] * (r.taille || 1)), "left:" + p[0] + "%;animation-duration:" + p[2] + "s;animation-delay:" + p[3] + "s;--x:" + (i % 2 ? 40 : -40) + "px");
     }).join("")), hero.firstChild);
     scintiller(hero, PARTOUT.slice(0, 8), null, r.nuit);
   }
