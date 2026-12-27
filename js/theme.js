@@ -122,3 +122,71 @@
     lien.insertAdjacentHTML("afterend", icone(12));
   }
 })();
+
+// Fenêtre « Bonne année » (voeux dans config.js) : une seule fois par visiteur, entre les dates prévues.
+(function () {
+  "use strict";
+  var V = window.FREYAGE && window.FREYAGE.voeux;
+  if (!V) return;
+  var d = new Date();
+  var jour = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  var apercu = /[?&]voeux(=|&|$)/.test(location.search);
+  var cle = "freyage-voeux-" + V.debut.slice(0, 4);
+  var dejaVue = false;
+  try { dejaVue = localStorage.getItem(cle) === "1"; } catch (e) { /* stockage indisponible */ }
+  if (!apercu && (jour < V.debut || jour > V.fin || dejaVue)) return;
+
+  var esc = function (s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var FEU = '<circle cx="10" cy="10" r="1.7"/><g><rect x="9.35" y="2.4" width="1.3" height="4.6" rx=".65"/><rect x="9.35" y="13" width="1.3" height="4.6" rx=".65"/><rect x="2.4" y="9.35" width="4.6" height="1.3" rx=".65"/><rect x="13" y="9.35" width="4.6" height="1.3" rx=".65"/></g><g transform="rotate(45 10 10)"><rect x="9.4" y="4.2" width="1.2" height="2.8" rx=".6"/><rect x="9.4" y="13" width="1.2" height="2.8" rx=".6"/><rect x="4.2" y="9.4" width="2.8" height="1.2" rx=".6"/><rect x="13" y="9.4" width="2.8" height="1.2" rx=".6"/><circle cx="10" cy="1.9" r="1.1"/><circle cx="10" cy="18.1" r="1.1"/><circle cx="1.9" cy="10" r="1.1"/><circle cx="18.1" cy="10" r="1.1"/></g>';
+  // Petits feux d'artifice qui scintillent : position (%), taille (px), décalage (s).
+  var FEUX = [[12, 10, 26, 0], [86, 21, 16, 1.1], [16, 30, 12, 2], [86, 95, 20, .5], [14, 95, 14, 1.6], [50, 97, 10, 2.4]];
+  var rdv = document.getElementById("rdv") ? "#rdv" : "index.html#rdv";
+
+  function ouvrir() {
+    var avant = document.activeElement;
+    var fond = document.createElement("div");
+    fond.className = "voeux";
+    fond.innerHTML = '<div class="voeux-carte" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="voeux-titre" aria-describedby="voeux-texte">' +
+      '<div class="deco-saison" aria-hidden="true">' + FEUX.map(function (p) {
+        return '<svg viewBox="0 0 20 20" width="' + p[2] + '" height="' + p[2] + '" style="left:' + p[0] + "%;top:" + p[1] + "%;animation-delay:" + p[3] + 's" focusable="false">' + FEU + "</svg>";
+      }).join("") + "</div>" +
+      '<button type="button" class="voeux-fermer" aria-label="Fermer">×</button>' +
+      '<img class="voeux-logo" src="assets/logo-mark.png" alt="" width="110" height="82">' +
+      '<h2 id="voeux-titre">' + esc(V.titre) + "</h2>" +
+      '<p id="voeux-texte">' + esc(V.texte) + "</p>" +
+      '<p class="voeux-signature">' + esc(V.signature) + "</p>" +
+      '<div class="voeux-actions"><a class="btn btn-gold" href="' + rdv + '">Prendre rendez-vous</a>' +
+      '<button type="button" class="btn-back voeux-ok">Fermer</button></div></div>';
+    document.body.appendChild(fond);
+    document.documentElement.classList.add("voeux-ouvert");
+    try { localStorage.setItem(cle, "1"); } catch (e) { /* stockage indisponible */ }
+
+    var carte = fond.firstChild;
+    function fermer() {
+      document.removeEventListener("keydown", clavier);
+      fond.remove();
+      document.documentElement.classList.remove("voeux-ouvert");
+      if (avant && avant.focus) avant.focus();
+    }
+    function clavier(e) {
+      if (e.key === "Escape") { fermer(); return; }
+      if (e.key !== "Tab") return;
+      // La touche Tab reste dans la fenêtre.
+      var f = carte.querySelectorAll("a, button");
+      var premier = f[0], dernier = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === premier || document.activeElement === carte)) { e.preventDefault(); dernier.focus(); }
+      else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus(); }
+    }
+    document.addEventListener("keydown", clavier);
+    fond.addEventListener("click", function (e) {
+      if (e.target === fond || e.target.closest(".voeux-fermer, .voeux-ok, .voeux-actions a")) fermer();
+    });
+    carte.focus();
+  }
+  // Un court délai, pour laisser la page s'afficher d'abord.
+  setTimeout(ouvrir, apercu ? 300 : 1500);
+})();

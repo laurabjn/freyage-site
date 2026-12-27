@@ -40,6 +40,16 @@ window.FREYAGE = {
   // Parrainage : réduction en euros pour la filleule (nouvelle cliente) et pour sa marraine.
   parrainage: { reduction: 10 },
 
+  // Fenêtre « Bonne année » : montrée une seule fois par visiteur, entre ces dates (incluses).
+  // Aperçu à tout moment : ajouter ?voeux à l'adresse. Pour l'arrêter : retirer ce bloc.
+  voeux: {
+    debut: "2027-01-01",
+    fin: "2027-01-10",
+    titre: "Bonne année 2027 !",
+    texte: "Merci pour votre confiance en 2026. Je vous souhaite une très belle année, pleine de beaux moments et de beaux projets. Au plaisir de prendre soin de vous très vite !",
+    signature: "Laura, FreyAge"
+  },
+
   // Thèmes de saison : décorations du site entre ces dates (incluses).
   themes: [
     { id: "noel", debut: "2026-11-01", fin: "2026-12-26" },
