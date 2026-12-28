@@ -441,7 +441,7 @@ const ARTICLES = [
       ])],
       ["Fixer sans dessécher", `<p>Plutôt qu'une couche de poudre, terminez par une brume fixante ou hydratante&nbsp;: le maquillage tient et la peau garde son éclat. Dans la journée, un papier matifiant suffit pour les retouches.</p>`]
     ],
-    cta: ["Un maquillage adapté à votre peau", "Pour une occasion, je vous maquille avec des textures choisies pour votre peau. Pour apprendre les bons gestes au quotidien, le cours d'auto-maquillage reprend tout cela avec vos propres produits. Et pour préparer la peau, le soin du visage ou le rituel repulpant lui redonnent confort et éclat.",
+    cta: ["Un maquillage adapté à votre peau", "Pour une occasion, je vous maquille avec des textures choisies pour votre peau. Pour apprendre les bons gestes au quotidien, le cours d'auto-maquillage reprend tout cela avec vos propres produits. Et pour préparer la peau, le soin du visage ou le rituel régénérant lui redonnent confort et éclat.",
       [["index.html#rdv", "Prendre rendez-vous"], ["cours-maquillage-merignac.html", "Les cours d'auto-maquillage"], ["soins-visage-merignac.html", "Les soins du visage"]]]
   },
   {

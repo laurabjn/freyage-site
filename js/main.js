@@ -603,7 +603,7 @@
     goTo(1);
   });
 
-  // Lien depuis la page Prestations, ex. index.html?prestation=Rituel%20repulpant#rdv
+  // Lien depuis la page Prestations, ex. index.html?prestation=Rituel%20revitalisant#rdv
   var demandee = new URLSearchParams(window.location.search).get("prestation");
   var iDemandee = services.map(function (s) { return s.nom; }).indexOf(demandee);
   if (iDemandee !== -1) {

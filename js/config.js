@@ -198,20 +198,20 @@ window.FREYAGE = {
       // adaptez le haut et l'accès de soins-visage-merignac.html, puis lancez node _outils/generer-html.js.
       lieu: "bruges",
       lieuTexte: "À Mérignac ou à Bruges",
-      description: "Des soins personnalisés pour une peau sublimée, inspirés de la nature et du calme des pays du Nord.",
+      description: "Des soins personnalisés, inspirés de Freyja, déesse nordique de la beauté, et du calme du Nord.",
       mention: "À Mérignac, bientôt disponible : en attendant, je vous reçois à Bruges.",
       items: [
         {
           nom: "Soin du visage personnalisé", duree: 60, prix: "65 €",
-          description: "Une pause au calme, comme une promenade dans une forêt du Nord. Après un temps d'échange et d'observation, je compose un soin sur mesure pour votre peau : douceur, confort et un vrai moment de détente."
+          description: "Comme les Nornes tissent chaque destin, je compose un soin unique pour votre peau. Une pause au calme, rien que pour vous."
         },
         {
-          nom: "Rituel repulpant", duree: 75, prix: "85 €",
-          description: "Un voyage sensoriel en cinq temps, comme une veillée au coin du feu après une journée dans la neige : un nettoyage de peau avec gommage, une séance de lunettes de massage des yeux, puis le massage repulpant du visage, lent et enveloppant. Pendant la pose du masque, une réflexologie crânienne prolonge la détente. Pour finir, un sérum et une crème adaptés à votre peau, pour une peau confortable et un teint éclatant."
+          nom: "Rituel régénérant CAHÉ Cosmetics", duree: 75, prix: "85 €",
+          description: "Comme une veillée au coin du feu dans la demeure de Freyja, après une journée dans la neige. Un voyage sensoriel enveloppant, pour une peau douce et un teint éclatant."
         },
         {
           nom: "Rituel revitalisant", duree: 90, prix: "90 €",
-          description: "Un rituel en trois temps, de la forêt aux lumières du Nord : un nettoyage de peau en profondeur, une séance de madérothérapie du visage, un massage aux outils en bois qui détend les traits, puis une séance de luminothérapie aux douces couleurs d'aurore boréale. Pour une peau nette, un teint lumineux et un vrai moment de détente. Contre-indications à la luminothérapie : grossesse, épilepsie, traitement photosensibilisant (certains antibiotiques, isotrétinoïne…), cancer en cours et maladies de peau sensibles à la lumière."
+          description: "Des forêts d'Yggdrasil aux lumières de Bifröst, le pont arc-en-ciel des dieux : un rituel qui réveille le teint, pour une peau nette et lumineuse. Contre-indications à la luminothérapie : grossesse, épilepsie, traitement photosensibilisant, cancer en cours, maladie de peau sensible à la lumière."
         }
       ]
     },
