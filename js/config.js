@@ -203,7 +203,7 @@ window.FREYAGE = {
       items: [
         {
           nom: "Soin du visage personnalisé", duree: 60, prix: "65 €",
-          description: "Comme les Nornes tissent chaque destin, je compose un soin unique pour votre peau. Une pause au calme, rien que pour vous."
+          description: "Comme les Nornes, fileuses du destin, je tisse un soin unique pour votre peau. Une pause au calme, rien que pour vous."
         },
         {
           nom: "Rituel régénérant CAHÉ Cosmetics", duree: 75, prix: "85 €",
@@ -211,7 +211,7 @@ window.FREYAGE = {
         },
         {
           nom: "Rituel revitalisant", duree: 90, prix: "90 €",
-          description: "Des forêts d'Yggdrasil aux lumières de Bifröst, le pont arc-en-ciel des dieux : un rituel qui réveille le teint, pour une peau nette et lumineuse. Contre-indications à la luminothérapie : grossesse, épilepsie, traitement photosensibilisant, cancer en cours, maladie de peau sensible à la lumière."
+          description: "Des forêts d'Yggdrasil, l'arbre du monde, aux lumières de Bifröst, le pont arc-en-ciel des dieux : un rituel qui réveille le teint, pour une peau nette et lumineuse. Contre-indications à la luminothérapie : grossesse, épilepsie, traitement photosensibilisant, cancer en cours, maladie de peau sensible à la lumière."
         }
       ]
     },
