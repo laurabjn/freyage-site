@@ -348,7 +348,8 @@ window.FREYAGE = {
     { nom: "presson-givre-hiver-2", domaine: "Press-on", categorie: "Fêtes", alt: "Gros plan sur des press-on Forêt givrée : chrome argent à gouttes de gel, paysage de neige et flocons sur bleu nuit, lune et étoiles dorées, strass et perles, décor de branches givrées" },
     { nom: "presson-set-signature-1", domaine: "Press-on", categorie: "Prêts à porter", alt: "Press-on Nude signature faits main sur leur carte, ballerine de longueur moyenne, deux taupes avec french fine blanche, filet doré et bille dorée" },
     { nom: "presson-set-nude-or-1", domaine: "Press-on", categorie: "Prêts à porter", alt: "Press-on Nude et or faits main sur leur carte, amande de longueur moyenne, nude nacré, french pailletée dorée, médaillon chromé cuivré cerclé d'or, papillon doré, ongle tout pailleté et points dorés" },
-    { nom: "presson-set-nuit-1", domaine: "Press-on", categorie: "Prêts à porter", alt: "Press-on Nuit étoilée faits main sur leur carte, ballerine longue, bleu roi, lune et étoiles dorées, ciel étoilé en relief, ongle champagne scintillant à perle, constellation et étoile filante dorées" }
+    { nom: "presson-set-nuit-1", domaine: "Press-on", categorie: "Prêts à porter", alt: "Press-on Nuit étoilée faits main sur leur carte, ballerine longue, bleu roi, lune et étoiles dorées, ciel étoilé en relief, ongle champagne scintillant à perle, constellation et étoile filante dorées" },
+    { nom: "presson-set-freyja-1", domaine: "Press-on", categorie: "Prêts à porter", alt: "Press-on Freyja faits main sur leur carte, amande longue, vert forêt et or, rune dorée, fleur blanche en relief à cœur de perle sur nude nacré, collier de micro-billes et pierre couleur ambre, ongle pailleté or semé de perles, reflet doré" },
   ]
 };
 
